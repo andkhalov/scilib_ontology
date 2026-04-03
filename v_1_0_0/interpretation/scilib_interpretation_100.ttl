@@ -1,0 +1,793 @@
+@prefix interp: <https://scilib.ai/ontology/interpretation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@base <https://scilib.ai/ontology/interpretation#> .
+
+<https://scilib.ai/ontology/interpretation> rdf:type owl:Ontology ;
+ owl:versionIRI <https://scilib.ai/ontology/interpretation/1.0.0> ;
+ dcterms:created "2025-12-16"^^xsd:date ;
+ dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+ dcterms:publisher "SciLib.ai" ;
+ rdfs:comment "Interpretation module."@en ,
+              "Модуль интерпретации."@ru ;
+ rdfs:label "SciLib Interpretation Ontology"@en ,
+            "Онтология интерпретации SciLib"@ru ;
+ owl:versionInfo "1.0.0" .
+
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/elements/1.1/creator
+<http://purl.org/dc/elements/1.1/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/date
+<http://purl.org/dc/elements/1.1/date> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/created
+dcterms:created rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+dcterms:license rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/publisher
+dcterms:publisher rdf:type owl:AnnotationProperty .
+
+
+###  https://scilib.ai/ontology/interpretation#aiAuthor
+interp:aiAuthor rdf:type owl:AnnotationProperty ;
+ rdfs:label "AI author"@en ,
+            "AI автор"@ru ;
+ rdfs:comment "AI model that generated this entity or relation (e.g., GPT-4, GPT-5.2)"@en ,
+              "Модель ИИ, создавшая эту сущность или связь (например, GPT-4, GPT-5.2)"@ru .
+
+###  https://scilib.ai/ontology/interpretation#aiReasoning
+interp:aiReasoning rdf:type owl:AnnotationProperty ;
+ rdfs:label "AI reasoning"@en ,
+            "Обоснование ИИ"@ru ;
+ rdfs:comment "Explanation of why AI generated this entity or suggested this relation"@en ,
+              "Объяснение, почему ИИ создал эту сущность или предложил эту связь"@ru .
+
+###  https://scilib.ai/ontology/interpretation#aiAnalysisDate
+interp:aiAnalysisDate rdf:type owl:AnnotationProperty ;
+ rdfs:range xsd:dateTime ;
+ rdfs:label "AI analysis date"@en ,
+            "Дата анализа ИИ"@ru ;
+ rdfs:comment "Date and time when AI analysis was performed"@en ,
+              "Дата и время выполнения анализа ИИ"@ru .
+
+
+#################################################################
+#    Data properties, AI model confidence and truth degree
+#################################################################
+
+###  https://scilib.ai/ontology/interpretation#confidence
+interp:confidence rdf:type owl:DatatypeProperty ,
+          owl:FunctionalProperty ;
+ rdfs:range xsd:decimal ;
+ rdfs:label "confidence"@en ,
+            "уверенность"@ru ;
+ rdfs:comment "Confidence score from 0.0 to 1.0 for AI-generated content"@en ,
+              "Оценка уверенности от 0.0 до 1.0 для контента, сгенерированного ИИ"@ru .
+
+
+# enforce truthDegree in [0,1] (OWL2 datatype restriction)
+interp:TruthDegree_01 a rdfs:Datatype ;
+  owl:onDatatype xsd:decimal ;
+  owl:withRestrictions (
+    [ xsd:minInclusive "0.0"^^xsd:decimal ]
+    [ xsd:maxInclusive "1.0"^^xsd:decimal ]
+  ) .
+
+#################################################################
+#    Data properties (optional degree / fuzziness)
+#################################################################
+
+interp:truthDegree a owl:DatatypeProperty ;
+  rdfs:subPropertyOf interp:confidence ;
+  rdfs:domain interp:TruthAssessment ;
+  rdfs:range xsd:decimal ;
+  rdfs:label "truth degree"@en , "степень истинности"@ru ;
+  rdfs:comment "Optional numeric degree in [0,1] used for fuzzy/probabilistic assessments. Not a replacement for hasTruthValue."@en ,
+               "Опциональная числовая степень в [0,1] для нечетких/вероятностных оценок. Не заменяет hasTruthValue."@ru .
+
+
+
+
+#################################################################
+#    Object Properties - Interpretation relations (non-typing)
+#################################################################
+
+###  https://scilib.ai/ontology/interpretation#interpretedRelation
+interp:interpretedRelation a owl:ObjectProperty ;
+ rdfs:label "interpretation relation"@en ,
+            "интерпретационная связь"@ru ;
+ rdfs:comment "Root property for interpretation-layer relations between entities and interpretation artifacts (domains, interpretations, representations, etc.). Not typing/classification."@en ,
+              "Корневое свойство для связей уровня интерпретации между сущностями и артефактами интерпретации (домены, интерпретации, репрезентации и т.п.). Не является типизацией/классификацией."@ru ;
+ <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+ <http://purl.org/dc/elements/1.1/date> "2025-12-22T12:00:00Z"^^xsd:dateTime .
+
+
+###  https://scilib.ai/ontology/interpretation#studiedIn
+interp:studiedIn a owl:ObjectProperty ;
+ rdfs:subPropertyOf interp:interpretedRelation ;
+ rdfs:label "studied in domain"@en ,
+            "изучается в домене"@ru ;
+ rdfs:comment "Links an Entity to a domain of study. This is not typing/classification."@en ,
+              "Связывает сущность с областью изучения. Это не типизация/классификация."@ru ;
+ rdfs:domain interp:Entity ;
+ rdfs:range  interp:Domain ;
+ owl:inverseOf interp:hasEntityStudiedIn ;
+ <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+ <http://purl.org/dc/elements/1.1/date> "2025-12-22T12:00:00Z"^^xsd:dateTime .
+
+
+###  https://scilib.ai/ontology/interpretation#hasEntityStudiedIn
+interp:hasEntityStudiedIn a owl:ObjectProperty ;
+ rdfs:subPropertyOf interp:interpretedRelation ;
+ rdfs:label "has entity studied in"@en ,
+            "имеет изучаемые сущности"@ru ;
+ rdfs:comment "Inverse of studiedIn: links a Domain to Entities studied in it."@en ,
+              "Обратное к studiedIn: связывает домен с сущностями, изучаемыми в нем."@ru ;
+ rdfs:domain interp:Domain ;
+ rdfs:range  interp:Entity ;
+ owl:inverseOf interp:studiedIn ;
+ <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+ <http://purl.org/dc/elements/1.1/date> "2025-12-22T12:00:00Z"^^xsd:dateTime .
+
+
+
+#################################################################
+#    Object Properties - Domain semantic interpretation
+#################################################################
+
+### Specialization/Generalization (transitive, irreflexive, asymmetric)
+
+###  https://scilib.ai/ontology/interpretation#isSpecializationOf
+interp:isSpecializationOf rdf:type owl:ObjectProperty ,
+          owl:TransitiveProperty ;
+ rdfs:domain interp:Domain ;
+ rdfs:range interp:Domain ;
+ owl:inverseOf interp:isGeneralizationOf ;
+ rdfs:label "is specialization of"@en ,
+            "является специализацией"@ru ;
+ rdfs:comment "This concept is a more specific case of another concept (e.g., Field is specialization of Ring)"@en ,
+              "Этот концепт является более специфическим случаем другого концепта (например, Поле является специализацией Кольца)"@ru ;
+ <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+ <http://purl.org/dc/elements/1.1/date> "2025-12-19T12:00:00Z"^^xsd:dateTime .
+                          
+
+###  https://scilib.ai/ontology/interpretation#isGeneralizationOf
+interp:isGeneralizationOf rdf:type owl:ObjectProperty ,
+          owl:TransitiveProperty ;
+ rdfs:domain interp:Domain ;
+ rdfs:range interp:Domain ;
+ owl:inverseOf interp:isSpecializationOf ;
+ rdfs:label "is generalization of"@en ,
+            "является обобщением"@ru ;
+ rdfs:comment "This concept is a more general case of another concept"@en ,
+              "Этот концепт является более общим случаем другого концепта"@ru ;
+ <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+ <http://purl.org/dc/elements/1.1/date> "2025-12-19T12:00:00Z"^^xsd:dateTime .
+
+
+### Isomorphism (symmetric, transitive, irreflexive)
+
+###  https://scilib.ai/ontology/interpretation#isIsomorphicTo
+interp:isIsomorphicTo rdf:type owl:ObjectProperty ,
+          owl:SymmetricProperty ,
+          owl:TransitiveProperty ;
+ rdfs:domain interp:Domain ;
+ rdfs:range interp:Domain ;
+ rdfs:label "is isomorphic to"@en ,
+            "изоморфен"@ru ;
+ rdfs:comment "This concept is structurally equivalent (isomorphic) to another concept"@en ,
+              "Этот концепт структурно эквивалентен (изоморфен) другому концепту"@ru ;
+ <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+ <http://purl.org/dc/elements/1.1/date> "2025-12-19T12:00:00Z"^^xsd:dateTime .
+
+
+#################################################################
+#    Object Properties - Proof / Claims / Usage
+#################################################################
+
+###  https://scilib.ai/ontology/interpretation#hasPart
+interp:hasPart a owl:ObjectProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdfs:label "has part"@en , "имеет часть"@ru ;
+  rdfs:comment "Mereological containment at interpretation layer (generic part-of relation between entities). Not typing/classification."@en ,
+               "Мереологическая связь на уровне интерпретации (общее part-of между сущностями). Не типизация/классификация."@ru ;
+  owl:inverseOf interp:partOf ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:partOf a owl:ObjectProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdf:type owl:AsymmetricProperty ;
+  rdfs:label "part of"@en , "часть"@ru ;
+  rdfs:comment "Inverse of hasPart."@en , "Обратное к hasPart."@ru ;
+  owl:inverseOf interp:hasPart ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+###  https://scilib.ai/ontology/interpretation#proves
+interp:proves a owl:ObjectProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdfs:domain interp:Proof ;
+  rdfs:range  interp:Statement ;
+  rdfs:label "proves"@en , "доказывает"@ru ;
+  rdfs:comment "Links a proof (argument/derivation) to the statement/claim it establishes."@en ,
+               "Связывает доказательство (аргумент/вывод) с утверждением, которое оно устанавливает."@ru ;
+  owl:inverseOf interp:hasProof ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:hasProof a owl:ObjectProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdfs:domain interp:Statement ;
+  rdfs:range  interp:Proof ;
+  rdfs:label "has proof"@en , "имеет доказательство"@ru ;
+  rdfs:comment "Inverse of proves: links a statement to a proof that establishes it."@en ,
+               "Обратное к proves: связывает утверждение с доказательством, которое его устанавливает."@ru ;
+  owl:inverseOf interp:proves ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+###  https://scilib.ai/ontology/interpretation#hasProofStep
+interp:hasProofStep a owl:ObjectProperty ;
+  rdfs:subPropertyOf interp:hasPart ;
+  rdfs:domain interp:Proof ;
+  rdfs:range  interp:ProofStep ;
+  rdfs:label "has proof step"@en , "имеет шаг доказательства"@ru ;
+  rdfs:comment "Orders/segments a proof into steps (informal steps, formal steps, tactic steps, etc.)."@en ,
+               "Декомпозирует доказательство на шаги (неформальные, формальные, тактические и т.п.)."@ru ;
+  owl:inverseOf interp:belongsToProof ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:belongsToProof a owl:ObjectProperty ;
+  rdfs:subPropertyOf interp:partOf ;
+  rdf:type owl:AsymmetricProperty ;
+  rdfs:domain interp:ProofStep ;
+  rdfs:range  interp:Proof ;
+  rdfs:label "belongs to proof"@en , "принадлежит доказательству"@ru ;
+  rdfs:comment "Inverse of hasProofStep."@en , "Обратное к hasProofStep."@ru ;
+  owl:inverseOf interp:hasProofStep ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+###  https://scilib.ai/ontology/interpretation#usesProofMethod
+interp:usesProofMethod a owl:ObjectProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdfs:domain interp:Proof ;
+  rdfs:range  interp:ProofMethod ;
+  rdfs:label "uses proof method"@en , "использует метод доказательства"@ru ;
+  rdfs:comment "Associates a proof with one or more proof methods/strategies (direct, induction, contradiction, etc.)."@en ,
+               "Связывает доказательство с одним или несколькими методами/стратегиями (прямое, индукция, от противного и т.п.)."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+###  https://scilib.ai/ontology/interpretation#hasProofStatus
+interp:hasProofStatus a owl:ObjectProperty , owl:FunctionalProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdfs:domain interp:Statement ;
+  rdfs:range  interp:ProofStatus ;
+  rdfs:label "has proof status"@en , "имеет статус доказанности"@ru ;
+  rdfs:comment "Assigns a current epistemic status to a statement: proven / unproven / disproved (domain-agnostic)."@en ,
+               "Назначает текущий эпистемический статус утверждения: доказано / не доказано / опровергнуто (домен-независимо)."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+### usesInType / usesInValue (Lean-aware but domain-agnostic)
+interp:usesInType a owl:ObjectProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdfs:domain interp:Entity ;
+  rdfs:range  interp:Entity ;
+  rdfs:label "uses in type"@en , "использует в типе"@ru ;
+  rdfs:comment "Indicates that one entity is referenced/appears in the type/signature (broad sense) of another entity. This is a usage relation, not OWL typing. Note: in Lean/ProofAssistant settings this often corresponds to dependencies extracted from term/type metadata (e.g., Jixia traces)."@en ,
+               "Указывает, что одна сущность упоминается/встречается в «типе/сигнатуре» (в широком смысле) другой. Это связь использования, а не типизация в OWL. Примечание: в контексте Lean/ProofAssistant это часто соответствует зависимостям из метаданных term/type (например, трассы Jixia)."@ru ;
+  owl:inverseOf interp:isUsedInTypeBy ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+interp:isUsedInTypeBy a owl:ObjectProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdfs:domain interp:Entity ;
+  rdfs:range  interp:Entity ;
+  rdfs:label "is used in type by"@en , "используется в типе у"@ru ;
+  rdfs:comment "Inverse of usesInType."@en , "Обратное к usesInType."@ru ;
+  owl:inverseOf interp:usesInType ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+interp:usesInValue a owl:ObjectProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdfs:domain interp:Entity ;
+  rdfs:range  interp:Entity ;
+  rdfs:label "uses in value"@en , "использует в значении"@ru ;
+  rdfs:comment "Indicates that one entity is referenced/appears in the body/definition/implementation (broad sense) of another entity. Domain-agnostic usage relation. Note: in Lean/ProofAssistant settings this often corresponds to dependencies extracted from term/body metadata (e.g., Jixia traces)."@en ,
+               "Указывает, что одна сущность упоминается/встречается в «значении/теле/определении/реализации» (в широком смысле) другой. Домен-независимая связь использования. Примечание: в контексте Lean/ProofAssistant это часто соответствует зависимостям из метаданных term/body (например, трассы Jixia)."@ru ;
+  owl:inverseOf interp:isUsedInValueBy ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:isUsedInValueBy a owl:ObjectProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdfs:domain interp:Entity ;
+  rdfs:range  interp:Entity ;
+  rdfs:label "is used in value by"@en , "используется в значении у"@ru ;
+  rdfs:comment "Inverse of usesInValue."@en , "Обратное к usesInValue."@ru ;
+  owl:inverseOf interp:usesInValue ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+
+#################################################################
+#    Object properties - truth and context
+#################################################################
+
+### TruthAssessment -> entity being assessed
+interp:aboutEntity a owl:ObjectProperty , owl:FunctionalProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdfs:domain interp:TruthAssessment ;
+  rdfs:range  interp:ComplexEntity ;
+  rdfs:label "about entity"@en , "о сущности"@ru ;
+  rdfs:comment "Links a truth assessment to the entity it evaluates."@en ,
+               "Связывает оценку истинности с оцениваемой сущностью."@ru .
+
+### TruthAssessment -> context
+interp:inContext a owl:ObjectProperty , owl:FunctionalProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdfs:domain interp:TruthAssessment ;
+  rdfs:range  interp:InterpretationContext ;
+  rdfs:label "in context"@en , "в контексте"@ru ;
+  rdfs:comment "Specifies the interpretation context for the assessment."@en ,
+               "Задаёт контекст интерпретации для оценки."@ru .
+
+### TruthAssessment -> truth value (exactly one, if present)
+interp:hasTruthValue a owl:ObjectProperty , owl:FunctionalProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdfs:domain interp:TruthAssessment ;
+  rdfs:range  interp:TruthValue ;
+  rdfs:label "has truth value"@en , "имеет истинностное значение"@ru ;
+  rdfs:comment "Assigns a truth value (e.g., True/False/Unknown) within the assessment."@en ,
+               "Назначает истинностное значение (например, True/False/Unknown) в рамках оценки."@ru .
+
+### Entity -> TruthAssessment (inverse of aboutEntity)
+interp:hasTruthAssessment a owl:ObjectProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdfs:domain interp:Entity ;
+  rdfs:range  interp:TruthAssessment ;
+  owl:inverseOf interp:aboutEntity ;
+  rdfs:label "has truth assessment"@en , "имеет оценку истинности"@ru ;
+  rdfs:comment "Links an entity to its truth assessment(s). Inverse of aboutEntity."@en ,
+               "Связывает сущность с её оценкой(ами) истинности. Обратное к aboutEntity."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2026-01-08T00:00:00Z"^^xsd:dateTime .
+
+
+#################################################################
+#    Object Properties - special for axiom in context
+#################################################################
+
+# We need a link 'declaredInContext' to state where an axiom is an axiom.
+interp:declaredInContext a owl:ObjectProperty ;
+  rdfs:subPropertyOf interp:interpretedRelation ;
+  rdfs:domain interp:Axiom ;
+  rdfs:range  interp:InterpretationContext ;
+  rdfs:label "declared in context"@en , "задана в контексте"@ru ;
+  rdfs:comment "Declares that an axiom is adopted as an axiom within a specific context."@en ,
+               "Фиксирует, что аксиома принята как аксиома в конкретном контексте."@ru .
+
+
+
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  https://scilib.ai/ontology/interpretation#Entity
+interp:Entity rdf:type owl:Class ;
+ rdfs:label "Entity"@en ,
+            "Сущность"@ru ;
+ rdfs:comment "Base class for all entities in interpretation domain"@en ,
+              "Базовый класс для всех сущностей в домене интерпретации"@ru ;
+ <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+ <http://purl.org/dc/elements/1.1/date> "2025-12-18T02:55:12Z"^^xsd:dateTime .
+
+
+###  https://scilib.ai/ontology/interpretation#AIEntity
+interp:AIEntity rdf:type owl:Class ;
+ rdfs:subClassOf interp:Entity ,
+                 [ rdf:type owl:Restriction ;
+                   owl:onProperty interp:confidence ;
+                   owl:someValuesFrom xsd:decimal
+                 ] ;
+ rdfs:label "AI Entity"@en ,
+            "AI Сущность"@ru ;
+ rdfs:comment "Entity generated or enriched by AI analysis. Must have confidence score."@en ,
+              "Сущность, созданная или обогащенная AI анализом. Должна иметь оценку уверенности."@ru ;
+ <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+ <http://purl.org/dc/elements/1.1/date> "2025-12-19T12:00:00Z"^^xsd:dateTime .
+
+
+###  https://scilib.ai/ontology/interpretation#ComplexEntity
+interp:ComplexEntity rdf:type owl:Class ;
+ rdfs:label "Complex Entity"@en ,
+            "Сложная сущность"@ru ;
+ rdfs:comment "Entity composed of multiple sub-entities or having complex structure"@en ,
+              "Сущность, состоящая из нескольких подсущностей или имеющая сложную структуру"@ru ;
+ <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+ <http://purl.org/dc/elements/1.1/date> "2025-12-18T02:55:18Z"^^xsd:dateTime .
+
+
+###  https://scilib.ai/ontology/interpretation#Domain
+interp:Domain rdf:type owl:Class ;
+ rdfs:label "Domain"@en ,
+            "Домен"@ru ;
+ rdfs:comment "Domain of knowledge or area of study"@en ,
+              "Домен знаний или область изучения"@ru ;
+ rdfs:comment
+    "Interpretation constraint: in any valid SciLib interpretation, the class Domain must have at most one instance. This constraint is semantic and applies at the interpretation level; it is not enforced by OWL/DL axioms."@en ,
+    "Ограничение интерпретации: в любой допустимой интерпретации SciLib класс Domain может иметь не более одного экземпляра. Ограничение является семантическим и не выражается аксиомами OWL/DL."@ru ;
+ <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+ <http://purl.org/dc/elements/1.1/date> "2025-12-18T02:54:53Z"^^xsd:dateTime .
+
+
+#################################################################
+#    Classes - Claims / Proofs
+#################################################################
+
+
+###  https://scilib.ai/ontology/interpretation#Statement
+interp:Statement a owl:Class ;
+  rdfs:subClassOf interp:Entity ;
+  rdfs:label "Statement"@en , "Утверждение"@ru ;
+  rdfs:comment "A declarative claim that can be assessed as true/false under a given domain context. Domain-agnostic (mathematics, law, engineering, science, etc.)."@en ,
+               "Декларативное утверждение (тезис), которое может оцениваться как истинное/ложное в контексте домена. Домен-независимо (математика, право, инженерия, наука и т.п.)."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+###  https://scilib.ai/ontology/interpretation#Axiom
+interp:Axiom a owl:Class ;
+  rdfs:subClassOf interp:Statement ;
+  rdfs:label "Axiom"@en , "Аксиома"@ru ;
+  rdfs:comment "A foundational statement accepted within a domain framework without requiring a proof in that framework; may serve as a starting point for further reasoning."@en ,
+               "Фундаментальное утверждение, принимаемое в рамках доменной теории без требования доказательства в этой же рамке; служит отправной точкой для дальнейших рассуждений."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-24T00:00:00Z"^^xsd:dateTime .
+
+
+interp:Theorem a owl:Class ;
+  rdfs:subClassOf interp:Statement ;
+  rdfs:label "Theorem"@en , "Теорема"@ru ;
+  rdfs:comment "A statement positioned as a central or notable result within a domain tradition/community, typically supported by a proof or accepted justification."@en ,
+               "Утверждение, позиционируемое как центральный/значимый результат в традиции/сообществе домена, обычно сопровождаемое доказательством или принятой аргументацией."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+interp:Lemma a owl:Class ;
+  rdfs:subClassOf interp:Statement ;
+  rdfs:label "Lemma"@en , "Лемма"@ru ;
+  rdfs:comment "An auxiliary statement primarily introduced to support the proof/justification of another statement."@en ,
+               "Вспомогательное утверждение, вводимое главным образом для поддержки доказательства/обоснования другого утверждения."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+interp:Hypothesis a owl:Class ;
+  rdfs:subClassOf interp:Statement ;
+  rdfs:label "Hypothesis"@en , "Гипотеза"@ru ;
+  rdfs:comment "A tentative statement proposed for evaluation, testing, or future justification; may serve as an assumption in further reasoning."@en ,
+               "Предварительное утверждение, предлагающееся для проверки/оценки/будущего обоснования; может выступать как допущение в дальнейших рассуждениях."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+interp:Conjecture a owl:Class ;
+  rdfs:subClassOf interp:Statement ;
+  rdfs:label "Conjecture"@en , "Гипотеза (конъектура)"@ru ;
+  rdfs:comment "A statement believed plausible/true by a community but lacking an accepted proof/justification at the time."@en ,
+               "Утверждение, считающееся правдоподобным/вероятно истинным, но не имеющее принятого доказательства/обоснования на данный момент."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+###  https://scilib.ai/ontology/interpretation#Proof
+interp:Proof a owl:Class ;
+  rdfs:subClassOf interp:ComplexEntity ;
+  rdfs:label "Proof"@en , "Доказательство"@ru ;
+  rdfs:comment "A structured justification/derivation intended to establish a statement as true (or to refute it, depending on context). This class is domain-agnostic; it covers formal and informal proofs/arguments."@en ,
+               "Структурированное обоснование/вывод, предназначенный для установления истинности утверждения (или для его опровержения — в зависимости от контекста). Домен-независимо; включает формальные и неформальные доказательства/аргументы."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+interp:ProofStep a owl:Class ;
+  rdfs:subClassOf interp:Entity ;
+  rdfs:label "Proof step"@en , "Шаг доказательства"@ru ;
+  rdfs:comment "A unit of reasoning within a proof (e.g., inference step, tactic step, case split, citation of a prior result). Can be used for both natural-language and formal proof traces."@en ,
+               "Единица рассуждения внутри доказательства (например, шаг вывода, тактический шаг, разбор случаев, ссылка на ранее установленный результат). Подходит и для естественного языка, и для формальных трасс."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+#################################################################
+#    Classes - Controlled vocabularies (methods, statuses)
+#################################################################
+
+interp:ProofMethod a owl:Class ;
+  rdfs:subClassOf interp:Entity ;
+  rdfs:label "Proof method"@en , "Метод доказательства"@ru ;
+  rdfs:comment "A reusable proof strategy/pattern (controlled vocabulary). Methods are domain-agnostic and may be specialized in domain modules (e.g., mathematics)."@en ,
+               "Повторяемая стратегия/паттерн доказательства (контролируемый словарь). Методы домен-независимы и могут уточняться в доменных модулях (например, математика)."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:ProofStatus a owl:Class ;
+  rdfs:subClassOf interp:Entity ;
+  rdfs:label "Proof status"@en , "Статус доказанности"@ru ;
+  rdfs:comment "A controlled vocabulary for epistemic status of statements."@en ,
+               "Контролируемый словарь эпистемических статусов утверждений."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+#################################################################
+#    Classes - context and truth values
+#################################################################
+
+### Interpretation context is a complex entity (composition of assumptions/axioms/definitions)
+interp:InterpretationContext a owl:Class ;
+  rdfs:subClassOf interp:ComplexEntity ;
+  rdfs:label "Interpretation context"@en , "Контекст интерпретации"@ru ;
+  rdfs:comment "A complex interpretative frame (axioms/assumptions/definitions/rules) within which truth/proof statuses are assigned. Contexts are individuals (e.g., ZFC) rather than classes."@en ,
+               "Сложная рамка интерпретации (аксиомы/допущения/определения/правила), в рамках которой назначаются статусы истинности/доказанности. Контексты моделируются как индивиды (например, ZFC), а не как классы."@ru .
+
+### Truth assessment: reified statement 'E has truth V in context C'
+interp:TruthAssessment a owl:Class ;
+  rdfs:label "Truth assessment"@en , "Оценка истинности"@ru ;
+  rdfs:comment "Reified assignment of a truth value to an entity within a context. Enables non-global truth without contradictions."@en ,
+               "Реифицированное назначение истинностного значения сущности в контексте. Позволяет избегать глобальной истины и противоречий."@ru .
+
+### Truth values (extensible enumeration)
+interp:TruthValue a owl:Class ;
+  rdfs:subClassOf interp:Entity ;
+  rdfs:label "Truth value"@en , "Истинностное значение"@ru ;
+  rdfs:comment "Controlled vocabulary for truth values. Extensible beyond True/False/Unknown."@en ,
+               "Контролируемый словарь истинностных значений. Расширяемый сверх True/False/Unknown."@ru .
+
+
+#################################################################
+#    Individuals - ProofStatus
+#################################################################
+
+interp:Proven a interp:ProofStatus ;
+  rdfs:label "Proven"@en , "Доказано"@ru ;
+  rdfs:comment "The statement is supported by an accepted proof/justification in the relevant domain context."@en ,
+               "Утверждение поддержано принятым доказательством/обоснованием в контексте домена."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:Unproven a interp:ProofStatus ;
+  rdfs:label "Unproven"@en , "Не доказано"@ru ;
+  rdfs:comment "No accepted proof/justification is available (yet), or the status is explicitly open/unknown."@en ,
+               "Принятого доказательства/обоснования нет (пока), либо статус явно открыт/неизвестен."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:Disproved a interp:ProofStatus ;
+  rdfs:label "Disproved"@en , "Опровергнуто"@ru ;
+  rdfs:comment "The statement is shown false in the relevant domain context (e.g., by counterexample, refutation, contradiction in assumed framework)."@en ,
+               "Утверждение показано ложным в контексте домена (например, контрпримером, опровержением, выводом противоречия в принятой рамке)."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+
+#################################################################
+#    Individuals - ProofMethod (baseline set)
+#    Source inspiration: Methods of proof list in "Mathematical proof". :contentReference[oaicite:1]{index=1}
+#################################################################
+
+interp:DirectProof a interp:ProofMethod ;
+  rdfs:label "Direct proof"@en , "Прямое доказательство"@ru ;
+  rdfs:comment "Establishes a statement by a straightforward chain of accepted inference steps from assumptions to conclusion."@en ,
+               "Устанавливает утверждение прямой цепочкой допустимых шагов вывода от допущений к заключению."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:Induction a interp:ProofMethod ;
+  rdfs:label "Induction"@en , "Индукция"@ru ;
+  rdfs:comment "Proves a family of statements by establishing a base case and a rule that propagates truth across an ordered structure (not limited to natural numbers)."@en ,
+               "Доказывает семейство утверждений через базовый случай и правило переноса истинности по упорядоченной структуре (не только по натуральным числам)."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:Contraposition a interp:ProofMethod ;
+  rdfs:label "Contraposition"@en , "Контрапозиция"@ru ;
+  rdfs:comment "Establishes an implication by proving its contrapositive form."@en ,
+               "Устанавливает импликацию через доказательство контрапозиции."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:Contradiction a interp:ProofMethod ;
+  rdfs:label "Proof by contradiction"@en , "Доказательство от противного"@ru ;
+  rdfs:comment "Assumes the negation of the target statement (or conclusion) and derives a contradiction within the accepted framework."@en ,
+               "Предполагает отрицание целевого утверждения (или вывода) и выводит противоречие в принятой рамке."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:Construction a interp:ProofMethod ;
+  rdfs:label "Proof by construction"@en , "Доказательство построением"@ru ;
+  rdfs:comment "Establishes existence or validity by explicitly constructing a witness, object, plan, or procedure satisfying required conditions."@en ,
+               "Устанавливает существование или корректность путём явного построения свидетеля/объекта/плана/процедуры, удовлетворяющих условиям."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:Exhaustion a interp:ProofMethod ;
+  rdfs:label "Proof by exhaustion"@en , "Доказательство исчерпанием"@ru ;
+  rdfs:comment "Establishes a statement by systematically covering all relevant cases in a finite, well-defined space."@en ,
+               "Устанавливает утверждение систематическим рассмотрением всех релевантных случаев в конечном, корректно заданном пространстве."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:ClosedChainInference a interp:ProofMethod ;
+  rdfs:label "Closed chain inference"@en , "Замкнутая цепочка вывода"@ru ;
+  rdfs:comment "Derives the conclusion through a cyclic/closed dependency chain whose closure establishes the target claim within the inference system."@en ,
+               "Получает заключение через циклическую/замкнутую цепочку зависимостей, замыкание которой устанавливает целевой тезис в системе вывода."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:ProbabilisticProof a interp:ProofMethod ;
+  rdfs:label "Probabilistic proof"@en , "Вероятностное доказательство"@ru ;
+  rdfs:comment "Establishes existence or a claim by showing a positive probability that a randomly chosen construction has the required property (or equivalent probabilistic argument)."@en ,
+               "Устанавливает существование или тезис, показывая положительную вероятность того, что случайная конструкция имеет требуемое свойство (или эквивалентный вероятностный аргумент)."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:CombinatorialProof a interp:ProofMethod ;
+  rdfs:label "Combinatorial proof"@en , "Комбинаторное доказательство"@ru ;
+  rdfs:comment "Establishes an identity or claim by interpreting both sides as counting the same set/structure in two ways."@en ,
+               "Устанавливает тождество/тезис интерпретацией обеих сторон как подсчёта одной и той же структуры двумя способами."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:NonconstructiveProof a interp:ProofMethod ;
+  rdfs:label "Nonconstructive proof"@en , "Неконструктивное доказательство"@ru ;
+  rdfs:comment "Establishes existence or truth without providing an explicit witness or construction (may rely on contradiction or other existence principles)."@en ,
+               "Устанавливает существование или истинность без явного предъявления свидетеля/конструкции (может опираться на от противного или иные принципы существования)."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:ComputerAssistedProof a interp:ProofMethod ;
+  rdfs:label "Computer-assisted proof"@en , "Компьютерно-ассистированное доказательство"@ru ;
+  rdfs:comment "Uses computational verification or proof assistants as an essential part of establishing the claim (may include formally checked proof objects)."@en ,
+               "Использует вычислительную проверку или proof assistant как существенную часть установления тезиса (может включать формально проверенные proof-объекты)."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+#################################################################
+#    TruthValue individuals (extensible)
+#################################################################
+
+interp:True a interp:TruthValue ;
+ rdfs:label "True"@en , "Истинно"@ru ;
+ rdfs:comment "Accepted/evaluated as true in the given context."@en ,
+               "Принято/оценено как истинное в заданном контексте."@ru ;
+ <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+ <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:False a interp:TruthValue ;
+ rdfs:label "False"@en , "Ложно"@ru ;
+ rdfs:comment "Accepted/evaluated as false in the given context."@en ,
+               "Принято/оценено как ложное в заданном контексте."@ru ;
+ <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+ <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+interp:Unknown a interp:TruthValue ;
+ rdfs:label "Unknown"@en , "Неизвестно"@ru ;
+ rdfs:comment "Truth status is not established in the given context."@en ,
+               "Статус истинности не установлен в заданном контексте."@ru ;
+ <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+ <http://purl.org/dc/elements/1.1/date> "2025-12-23T00:00:00Z"^^xsd:dateTime .
+
+
+#################################################################
+#    Example context individuals (your initial set)
+#################################################################
+
+interp:MathLib a interp:InterpretationContext ;
+  rdfs:label "MathLib context"@en , "Контекст MathLib"@ru ;
+  rdfs:comment "Interpretation context tied to MathLib ecosystem: accepted definitions, conventions and library-level assumptions."@en ,
+               "Контекст интерпретации, связанный с экосистемой MathLib: принятые определения, соглашения и допущения уровня библиотеки."@ru .
+
+interp:ZFC a interp:InterpretationContext ;
+  rdfs:label "ZFC context"@en , "Контекст ZFC"@ru ;
+  rdfs:comment "Set-theoretic foundational context (Zermelo–Fraenkel axioms with Choice) used as a general-purpose baseline for many formalizations."@en ,
+               "Фундаментальный контекст теории множеств (аксиомы Цермело–Френкеля с выбором), используемый как базовая рамка для многих формализаций."@ru .
+
+interp:ClassicalLogic a interp:InterpretationContext ;
+  rdfs:label "Classical logic context"@en , "Контекст классической логики"@ru ;
+  rdfs:comment "A context adopting classical inference norms (e.g., excluded middle). Can be used across domains."@en ,
+               "Контекст, принимающий классические нормы вывода (например, закон исключённого третьего). Применим междисциплинарно."@ru .
+
+interp:ConstructiveLogic a interp:InterpretationContext ;
+  rdfs:label "Constructive logic context"@en , "Контекст конструктивной логики"@ru ;
+  rdfs:comment "A context adopting constructive inference norms; may reject classical principles depending on the framework."@en ,
+               "Контекст, принимающий конструктивные нормы вывода; может не принимать классические принципы в зависимости от рамки."@ru .
+
+
+#################################################################
+#    Class-level constraints
+#################################################################
+
+ # Every Entity must be studied in at least one Domain
+ interp:Entity rdfs:subClassOf [
+   a owl:Restriction ;
+   owl:onProperty interp:studiedIn ;
+   owl:someValuesFrom interp:Domain
+ ] .
+ 
+ # All studiedIn targets of Entity must be Domains
+ interp:Entity rdfs:subClassOf [
+   a owl:Restriction ;
+   owl:onProperty interp:studiedIn ;
+   owl:allValuesFrom interp:Domain
+ ] .
+
+
+# A Proof must prove at least one Statement
+interp:Proof rdfs:subClassOf [
+  a owl:Restriction ;
+  owl:onProperty interp:proves ;
+  owl:someValuesFrom interp:Statement
+] .
+
+
+# An Axiom must not have any proof linked via hasProof
+
+interp:Axiom rdfs:subClassOf [
+  a owl:Restriction ;
+  owl:onProperty interp:hasProof ;
+  owl:allValuesFrom owl:Nothing
+] .
+
+# Every TruthAssessment must specify entity and context
+interp:TruthAssessment rdfs:subClassOf
+  [ a owl:Restriction ; owl:onProperty interp:aboutEntity ; owl:someValuesFrom interp:ComplexEntity ],
+  [ a owl:Restriction ; owl:onProperty interp:inContext   ; owl:someValuesFrom interp:InterpretationContext ] ,
+  [ a owl:Restriction ; owl:onProperty interp:hasTruthValue ; owl:allValuesFrom interp:TruthValue ] .
+
+# Ontological constraint: any TruthAssessment about an Axiom in the same context must be True
+[ a owl:Class ;
+  owl:intersectionOf (
+    interp:TruthAssessment
+    [ a owl:Restriction ; owl:onProperty interp:aboutEntity ; owl:someValuesFrom interp:Axiom ]
+  )
+] rdfs:subClassOf
+  [ a owl:Restriction ; owl:onProperty interp:hasTruthValue ; owl:hasValue interp:True ] .
+
+
+
+###  Generated by the OWL API (version 4.5.26.2023-07-17T20:34:13Z) https://github.com/owlcs/owlapi

@@ -1,0 +1,45 @@
+@prefix core: <https://scilib.ai/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+
+<https://scilib.ai/ontology/core> a owl:Ontology ;
+  owl:versionIRI <https://scilib.ai/ontology/core/1.0.0> ;
+  dcterms:created "2025-12-16"^^xsd:date ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:publisher "SciLib.ai" ;
+  rdfs:comment "Core module that aggregates SciLib ontology modules and provides shared metadata conventions."@en ,
+    "Центральный модуль, агрегирующий модули онтологии SciLib и задающий общие метаданные."@ru ;
+  rdfs:label "SciLib Core Ontology"@en, "Центральная онтология SciLib"@ru ;
+  owl:versionInfo "1.0.0" .
+
+<http://purl.org/dc/elements/1.1/creator> a owl:AnnotationProperty .
+
+<http://purl.org/dc/elements/1.1/date> a owl:AnnotationProperty .
+
+dcterms:created a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:publisher a owl:AnnotationProperty .
+
+xsd:date a rdfs:Datatype .
+
+core:Interpretation rdf:type owl:Class;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov";
+  <http://purl.org/dc/elements/1.1/date> "2025-12-16T19:53:28Z"^^xsd:dateTime .
+
+core:Representation rdf:type owl:Class;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov";
+  <http://purl.org/dc/elements/1.1/date> "2025-12-16T19:51:09Z"^^xsd:dateTime .
+
+core:Resource rdf:type owl:Class;
+  rdfs:comment "Abstract base class for all computational and data resources in the system."@en ,
+               "Абстрактный базовый класс для всех вычислительных ресурсов и ресурсов данных в системе."@ru ;
+  <http://purl.org/dc/elements/1.1/creator> "andreykhalov" ;
+  <http://purl.org/dc/elements/1.1/date> "2025-12-16T19:53:13Z"^^xsd:dateTime .

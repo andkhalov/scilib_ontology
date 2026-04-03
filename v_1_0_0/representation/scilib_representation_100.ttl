@@ -1,0 +1,517 @@
+@prefix repr: <https://scilib.ai/ontology/representation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@base <https://scilib.ai/ontology/representation#> .
+
+<https://scilib.ai/ontology/representation> rdf:type owl:Ontology ;
+ owl:versionIRI <https://scilib.ai/ontology/representation/1.0.0> ;
+ dcterms:created "2025-12-16"^^xsd:date ;
+ dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+ dcterms:publisher "SciLib.ai" ;
+ rdfs:comment "Representation module."@en ,
+              "Модуль репрезентации."@ru ;
+ rdfs:label "SciLib Representation Ontology"@en ,
+            "Онтология репрезентации SciLib"@ru ;
+ owl:versionInfo "1.0.0" .
+
+
+
+#################################################################
+# Object Properties (ONLY within this module)
+#################################################################
+
+
+repr:hasExecutionContext rdf:type owl:ObjectProperty ;
+  rdf:type owl:FunctionalProperty ;
+  rdfs:label "has execution context"@en , "имеет контекст исполнения"@ru ;
+  rdfs:domain repr:FormalLanguageRepresentation ;
+  rdfs:range repr:ExecutionContext ;
+  rdfs:comment "Links formal-language text to a reproducible context for running/checking it."@en ,
+               "Связывает текст формального языка с воспроизводимым контекстом выполнения/проверки."@ru .
+
+repr:hasEnvironmentSpec rdf:type owl:ObjectProperty ;
+  rdfs:label "has environment specification"@en , "имеет спецификацию среды"@ru ;
+  rdfs:domain repr:ExecutionContext ;
+  rdfs:range repr:EnvironmentSpec .
+
+repr:hasDependencySpec rdf:type owl:ObjectProperty ;
+  rdfs:label "has dependency specification"@en , "имеет спецификацию зависимостей"@ru ;
+  rdfs:domain repr:ExecutionContext ;
+  rdfs:range repr:DependencySpec .
+
+repr:hasImportSpec rdf:type owl:ObjectProperty ;
+  rdf:type owl:FunctionalProperty ;
+  rdfs:label "has import specification"@en , "имеет спецификацию импортов"@ru ;
+  rdfs:domain repr:FormalLanguageRepresentation ;
+  rdfs:range repr:ImportSpec .
+
+
+## Validation result connection
+repr:hasValidationResult rdf:type owl:ObjectProperty ;
+  rdfs:domain repr:FormalLanguageRepresentation ;
+  rdfs:range repr:ValidationResult .
+
+
+#################################################################
+# Data Properties Representation
+#################################################################
+
+# Generic metadata
+
+repr:languageTag rdf:type owl:DatatypeProperty ;
+  rdfs:label "language tag"@en , "языковой тег"@ru ;
+  rdfs:domain repr:NaturalLanguageRepresentation ;
+  rdfs:range xsd:string ;
+  rdfs:comment "BCP47 language tag, e.g., en, ru, en-US."@en ,
+               "Языковой тег BCP47, напр. en, ru, en-US."@ru .
+
+
+repr:formalLanguageId rdf:type owl:DatatypeProperty ;
+  rdfs:label "formal language id"@en , "идентификатор формального языка"@ru ;
+  rdfs:domain repr:FormalLanguageRepresentation ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Identifier for the formal language/toolchain, e.g., Lean4, Python3, LaTeX."@en ,
+               "Идентификатор формального языка/тулчейна, напр. Lean4, Python3, LaTeX."@ru .
+
+
+repr:encoding rdf:type owl:DatatypeProperty ;
+  rdfs:label "text encoding"@en , "кодировка текста"@ru ;
+  rdfs:domain repr:LinguisticRepresentation ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Text encoding label, e.g., UTF-8."@en ,
+               "Метка кодировки текста, напр. UTF-8."@ru .
+
+
+### Execution context parameters (Lean / Python / LaTeX)
+repr:toolVersion rdf:type owl:DatatypeProperty ;
+  rdfs:label "tool version"@en , "версия инструмента"@ru ;
+  rdfs:domain repr:ExecutionContext ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Version of the primary tool (lean, python, latex engine) used to run/check."@en ,
+               "Версия основного инструмента (lean, python, latex-движок) для выполнения/проверки."@ru .
+
+
+repr:platform rdf:type owl:DatatypeProperty ;
+  rdfs:label "platform"@en , "платформа"@ru ;
+  rdfs:domain repr:ExecutionContext ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Execution platform descriptor, e.g., linux/amd64, darwin/arm64."@en ,
+               "Описание платформы исполнения, напр. linux/amd64, darwin/arm64."@ru .
+
+
+repr:containerImage rdf:type owl:DatatypeProperty ;
+  rdfs:label "container image"@en , "контейнерный образ"@ru ;
+  rdfs:domain repr:ExecutionContext ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Container image reference for a reproducible environment (e.g., ghcr.io/...:tag)."@en ,
+               "Ссылка на контейнерный образ для воспроизводимой среды (напр. ghcr.io/...:tag)."@ru .
+
+
+repr:entrypoint rdf:type owl:DatatypeProperty ;
+  rdfs:label "entrypoint"@en , "точка входа"@ru ;
+  rdfs:domain repr:ExecutionContext ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Main entrypoint command or script name."@en ,
+               "Основная команда или имя скрипта."@ru .
+
+
+repr:args rdf:type owl:DatatypeProperty ;
+  rdfs:label "arguments"@en , "аргументы"@ru ;
+  rdfs:domain repr:ExecutionContext ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Default arguments/flags (string form)."@en ,
+               "Аргументы/флаги по умолчанию (строкой)."@ru .
+
+
+### Build recipe parameters
+repr:recipeKind rdf:type owl:DatatypeProperty ;
+  rdfs:label "recipe kind"@en , "тип рецепта"@ru ;
+  rdfs:domain repr:BuildRecipe ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Kind label for tooling: template, extract, assemble, compile, render, etc."@en ,
+               "Метка типа для тулов: template, extract, assemble, compile, render и т.д."@ru .
+
+
+repr:recipeSpec rdf:type owl:DatatypeProperty ;
+  rdfs:label "recipe spec"@en , "спецификация рецепта"@ru ;
+  rdfs:domain repr:BuildRecipe ;
+  rdfs:range xsd:string ;
+  rdfs:comment "A machine-readable spec for building (YAML/JSON as string, or DSL)."@en ,
+               "Машиночитаемая спецификация сборки (YAML/JSON строкой, или DSL)."@ru .
+
+
+repr:selector rdf:type owl:DatatypeProperty ;
+  rdfs:label "selector"@en , "селектор"@ru ;
+  rdfs:domain repr:BuildRecipe ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Selector identifying which part of inputs to take (e.g., JSONPath/JQ, line ranges, regex, AST path)."@en ,
+               "Селектор, указывающий какую часть входов брать (напр. JSONPath/JQ, диапазоны строк, regex, путь в AST)."@ru .
+
+
+repr:template rdf:type owl:DatatypeProperty ;
+  rdfs:label "template"@en , "шаблон"@ru ;
+  rdfs:domain repr:BuildRecipe ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Text template used to assemble the output representation (e.g., Lean file template)."@en ,
+               "Текстовый шаблон для сборки выходной репрезентации (например, шаблон Lean-файла)."@ru .
+
+
+repr:baseImage rdf:type owl:DatatypeProperty ;
+  rdfs:label "base image"@en , "базовый образ"@ru ;
+  rdfs:domain repr:EnvironmentSpec ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Base container image if relevant (distinct from tool-specific image)."@en ,
+               "Базовый контейнерный образ при необходимости (отдельно от tool-specific image)."@ru .
+
+repr:envSpecText rdf:type owl:DatatypeProperty ;
+  rdfs:label "environment spec text"@en , "текст спеки среды"@ru ;
+  rdfs:domain repr:EnvironmentSpec ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Free-form machine-readable environment spec (e.g., Nix flake, Dockerfile snippet, YAML)."@en ,
+               "Произвольная машиночитаемая спека среды (напр. Nix flake, фрагмент Dockerfile, YAML)."@ru .
+
+### Dependency spec
+repr:dependencyText rdf:type owl:DatatypeProperty ;
+  rdfs:label "dependency spec text"@en , "текст спеки зависимостей"@ru ;
+  rdfs:domain repr:DependencySpec ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Machine-readable dependencies list (e.g., lake-manifest, requirements.txt content, texlive packages list)."@en ,
+               "Машиночитаемый список зависимостей (напр. lake-manifest, содержимое requirements.txt, список пакетов texlive)."@ru .
+
+### Import spec
+repr:importText rdf:type owl:DatatypeProperty ;
+  rdfs:label "import spec text"@en , "текст импортов"@ru ;
+  rdfs:domain repr:ImportSpec ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Imports/includes/packages in a concise form (newline-separated or JSON/YAML)."@en ,
+               "Импорты/инклюды/пакеты в компактной форме (по строкам или JSON/YAML)."@ru .
+
+
+### Image technical metadata
+repr:widthPx rdf:type owl:DatatypeProperty ;
+  rdfs:label "width (px)"@en , "ширина (px)"@ru ;
+  rdfs:domain repr:ImageTechnicalMetadata ;
+  rdfs:range xsd:nonNegativeInteger .
+
+repr:heightPx rdf:type owl:DatatypeProperty ;
+  rdfs:label "height (px)"@en , "высота (px)"@ru ;
+  rdfs:domain repr:ImageTechnicalMetadata ;
+  rdfs:range xsd:nonNegativeInteger .
+
+repr:pixelFormat rdf:type owl:DatatypeProperty ;
+  rdfs:label "pixel format"@en , "формат пикселя"@ru ;
+  rdfs:domain repr:ImageTechnicalMetadata ;
+  rdfs:range xsd:string ;
+  rdfs:comment "e.g., RGB, RGBA, GRAY, CMYK."@en ,
+               "Напр. RGB, RGBA, GRAY, CMYK."@ru .
+
+repr:bitDepth rdf:type owl:DatatypeProperty ;
+  rdfs:label "bit depth"@en , "глубина цвета (бит)"@ru ;
+  rdfs:domain repr:ImageTechnicalMetadata ;
+  rdfs:range xsd:nonNegativeInteger ;
+  rdfs:comment "Per-channel or total bit depth; specify convention in comment if needed."@en ,
+               "Глубина цвета (на канал или суммарная); конвенцию можно уточнить отдельно."@ru .
+
+repr:colorSpace rdf:type owl:DatatypeProperty ;
+  rdfs:label "color space"@en , "цветовое пространство"@ru ;
+  rdfs:domain repr:ImageTechnicalMetadata ;
+  rdfs:range xsd:string ;
+  rdfs:comment "e.g., sRGB, AdobeRGB, DisplayP3."@en ,
+               "Напр. sRGB, AdobeRGB, DisplayP3."@ru .
+
+repr:dynamicRange rdf:type owl:DatatypeProperty ;
+  rdfs:label "dynamic range"@en , "динамический диапазон"@ru ;
+  rdfs:domain repr:ImageTechnicalMetadata ;
+  rdfs:range xsd:string ;
+  rdfs:comment "e.g., SDR, HDR10, HLG; or numeric note."@en ,
+               "Напр. SDR, HDR10, HLG; либо численная пометка."@ru .
+
+repr:dpi rdf:type owl:DatatypeProperty ;
+  rdfs:label "DPI"@en , "DPI"@ru ;
+  rdfs:domain repr:ImageTechnicalMetadata ;
+  rdfs:range xsd:decimal ;
+  rdfs:comment "Optional for print-oriented images."@en ,
+               "Опционально для печатных изображений."@ru .
+
+### Audio technical metadata
+repr:sampleRateHz rdf:type owl:DatatypeProperty ;
+  rdfs:label "sample rate (Hz)"@en , "частота дискретизации (Hz)"@ru ;
+  rdfs:domain repr:AudioTechnicalMetadata ;
+  rdfs:range xsd:nonNegativeInteger .
+
+repr:channels rdf:type owl:DatatypeProperty ;
+  rdfs:label "channels"@en , "каналы"@ru ;
+  rdfs:domain repr:AudioTechnicalMetadata ;
+  rdfs:range xsd:nonNegativeInteger .
+
+repr:durationSeconds rdf:type owl:DatatypeProperty ;
+  rdfs:label "duration (s)"@en , "длительность (с)"@ru ;
+  rdfs:domain repr:AudioTechnicalMetadata ;
+  rdfs:range xsd:decimal .
+
+repr:audioCodec rdf:type owl:DatatypeProperty ;
+  rdfs:label "audio codec"@en , "аудио кодек"@ru ;
+  rdfs:domain repr:AudioTechnicalMetadata ;
+  rdfs:range xsd:string .
+
+### Text technical metadata (optional, but practical)
+repr:lineCount rdf:type owl:DatatypeProperty ;
+  rdfs:label "line count"@en , "число строк"@ru ;
+  rdfs:domain repr:TextTechnicalMetadata ;
+  rdfs:range xsd:nonNegativeInteger .
+
+repr:charCount rdf:type owl:DatatypeProperty ;
+  rdfs:label "char count"@en , "число символов"@ru ;
+  rdfs:domain repr:TextTechnicalMetadata ;
+  rdfs:range xsd:nonNegativeInteger .
+
+
+## Validation status / results
+repr:validationStatus rdf:type owl:DatatypeProperty ;
+  rdf:type owl:FunctionalProperty ;
+  rdfs:domain repr:ValidationResult ;
+  rdfs:range xsd:string ;  # "passed" | "failed" | "pending"
+  rdfs:comment "Status of formal verification/type-checking" .
+
+repr:checkedBy rdf:type owl:DatatypeProperty ;
+  rdfs:domain repr:ValidationResult ;
+  rdfs:range xsd:string ;  # "lean-4.15.0" | "python-3.11"
+  rdfs:comment "Tool and version that performed validation" .
+
+repr:checkedAt rdf:type owl:DatatypeProperty ;
+  rdfs:domain repr:ValidationResult ;
+  rdfs:range xsd:dateTime .
+
+repr:errorLog rdf:type owl:DatatypeProperty ;
+  rdfs:domain repr:ValidationResult ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Compilation/checking errors if any" .
+
+
+#################################################################
+# Classes
+#################################################################
+
+### Modality taxonomy (internal to this module)
+repr:Modality rdf:type owl:Class ;
+  rdfs:label "Modality"@en , "Модальность"@ru ;
+  rdfs:comment "A modality characterizing the primary signal/channel of a representation (text, audio, visual, ...)."@en ,
+               "Модальность, характеризующая основной канал репрезентации (текст, аудио, визуальный и т.д.)."@ru .
+
+repr:TextModality rdf:type owl:Class ;
+  rdfs:subClassOf repr:Modality ;
+  rdfs:label "Text modality"@en , "Текстовая модальность"@ru .
+
+repr:VisualModality rdf:type owl:Class ;
+  rdfs:subClassOf repr:Modality ;
+  rdfs:label "Visual modality"@en , "Визуальная модальность"@ru .
+
+repr:AudioModality rdf:type owl:Class ;
+  rdfs:subClassOf repr:Modality ;
+  rdfs:label "Audio modality"@en , "Аудио модальность"@ru .
+
+### Visual subtypes (examples; extendable)
+repr:FormulaImage rdf:type owl:Class ;
+  rdfs:subClassOf repr:VisualModality ;
+  rdfs:label "Formula image"@en , "Изображение формулы"@ru .
+
+repr:ChartImage rdf:type owl:Class ;
+  rdfs:subClassOf repr:VisualModality ;
+  rdfs:label "Chart/plot image"@en , "График/диаграмма"@ru .
+
+repr:IllustrationImage rdf:type owl:Class ;
+  rdfs:subClassOf repr:VisualModality ;
+  rdfs:label "Illustration image"@en , "Иллюстрация"@ru .
+
+repr:SpectrumImage rdf:type owl:Class ;
+  rdfs:subClassOf repr:VisualModality ;
+  rdfs:label "Spectrum image"@en , "Спектр"@ru .
+
+### Linguistic modality split: formal vs informal
+repr:LinguisticRepresentation rdf:type owl:Class ;
+  rdfs:subClassOf repr:TextModality ;
+  rdfs:label "Linguistic representation"@en , "Языковая репрезентация"@ru ;
+  rdfs:comment "Text in some language (natural or formal)."@en ,
+               "Текст на некотором языке (естественном или формальном)."@ru .
+
+repr:FormalLanguageRepresentation rdf:type owl:Class ;
+  rdfs:subClassOf repr:LinguisticRepresentation ;
+  rdfs:label "Formal-language representation"@en , "Репрезентация формального языка"@ru ;
+  rdfs:comment "Text intended to be processed/executed/checked by a formal system (typechecker, interpreter, compiler, ...)."@en ,
+               "Текст, предназначенный для обработки/выполнения/проверки формальной системой (тайпчекер, интерпретатор, компилятор и т.д.)."@ru .
+
+repr:NaturalLanguageRepresentation rdf:type owl:Class ;
+  rdfs:subClassOf repr:LinguisticRepresentation ;
+  rdfs:label "Natural-language representation"@en , "Репрезентация естественного языка"@ru ;
+  rdfs:comment "Human language text (English, Russian, ...)."@en ,
+               "Текст на естественном языке (английский, русский и т.д.)."@ru .
+
+### Build recipe for constructing an artifact representation from some source inputs.
+repr:BuildRecipe rdf:type owl:Class ;
+  rdfs:label "Build recipe"@en , "Рецепт сборки"@ru ;
+  rdfs:comment "A declarative recipe describing how a representation can be constructed (commands, templates, selectors, parameters)."@en ,
+               "Декларативный рецепт, описывающий как собрать репрезентацию (команды, шаблоны, селекторы, параметры)."@ru .
+
+### Execution / checking context for formal languages
+repr:ExecutionContext rdf:type owl:Class ;
+  rdfs:subClassOf repr:BuildRecipe ;
+  rdfs:label "Execution/checking context"@en , "Контекст исполнения/проверки"@ru ;
+  rdfs:comment "A reproducible context describing how to run/check a formal-language representation."@en ,
+               "Воспроизводимый контекст, описывающий как выполнить/проверить репрезентацию формального языка."@ru .
+
+repr:LeanBuildRecipe rdf:type owl:Class ;
+  rdfs:subClassOf repr:BuildRecipe ;
+  rdfs:label "Lean build recipe"@en , "Рецепт сборки Lean"@ru .
+
+repr:PythonBuildRecipe rdf:type owl:Class ;
+  rdfs:subClassOf repr:BuildRecipe ;
+  rdfs:label "Python build recipe"@en , "Рецепт сборки Python"@ru .
+
+repr:LaTeXBuildRecipe rdf:type owl:Class ;
+  rdfs:subClassOf repr:BuildRecipe ;
+  rdfs:label "LaTeX build recipe"@en , "Рецепт сборки LaTeX"@ru .
+
+
+### Versioning of representation as an information object (Specification)
+
+repr:Spec rdf:type owl:Class ;
+ rdfs:label "Specification"@en , "Спецификация"@ru .
+
+repr:RepresentationVersion rdf:type owl:Class ;
+  rdfs:subClassOf repr:Spec ;
+  rdfs:label "Representation version"@en , "Версия репрезентации"@ru ;
+  rdfs:comment "A version/revision descriptor for a specific representation instance."@en ,
+               "Описание версии/ревизии конкретного экземпляра репрезентации."@ru .
+
+### Environment and dependencies (module-local abstractions)
+repr:EnvironmentSpec rdf:type owl:Class ;
+  rdfs:subClassOf repr:Spec ;
+  rdfs:label "Environment specification"@en , "Спецификация среды"@ru ;
+  rdfs:comment "Declarative description of runtime/build environment (OS, arch, container, packages baseline)."@en ,
+               "Декларативное описание среды исполнения/сборки (ОС, архитектура, контейнер, базовые пакеты)."@ru .
+
+repr:DependencySpec rdf:type owl:Class ;
+  rdfs:subClassOf repr:Spec ;
+  rdfs:label "Dependency specification"@en , "Спецификация зависимостей"@ru ;
+  rdfs:comment "Dependencies required to check/execute/build a formal representation (libraries, toolchains, packages)."@en ,
+               "Зависимости, необходимые для проверки/исполнения/сборки формальной репрезентации (библиотеки, тулчейны, пакеты)."@ru .
+
+repr:ImportSpec rdf:type owl:Class ;
+  rdfs:subClassOf repr:Spec ;
+  rdfs:label "Import specification"@en , "Спецификация импортов"@ru ;
+  rdfs:comment "Language-level imports/includes for assembling a file (Lean imports, Python imports, LaTeX packages)."@en ,
+               "Импорты/инклюды уровня языка для сборки файла (Lean imports, Python imports, LaTeX packages)."@ru .
+
+repr:ValidationResult rdf:type owl:Class ;
+  rdfs:subClassOf repr:Spec ;
+  rdfs:label "Validation result"@en , "Реузультаты валидации"@ru .
+
+### Technical metadata objects
+repr:TechnicalMetadata rdf:type owl:Class ;
+  rdfs:subClassOf repr:Spec ;
+  rdfs:label "Technical metadata"@en , "Технические метаданные"@ru .
+
+repr:AudioTechnicalMetadata rdf:type owl:Class ;
+  rdfs:subClassOf repr:TechnicalMetadata ;
+  rdfs:label "Audio Technical metadata"@en , "Аудио Технические метаданные"@ru .
+
+repr:ImageTechnicalMetadata rdf:type owl:Class ;
+  rdfs:subClassOf repr:TechnicalMetadata ;
+  rdfs:label "Image Technical metadata"@en , "Технические метаданные изображения"@ru .
+
+repr:TextTechnicalMetadata rdf:type owl:Class ;
+  rdfs:subClassOf repr:TechnicalMetadata ;
+  rdfs:label "Text Technical metadata"@en , "Технические метаданные текста"@ru .
+
+#################################################################
+# Minimal OWL restrictions (intra-module only)
+#################################################################
+
+repr:FormalLanguageRepresentation rdfs:subClassOf
+  [ rdf:type owl:Restriction ;
+    owl:onProperty repr:hasExecutionContext ;
+    owl:someValuesFrom repr:ExecutionContext
+  ] ,
+  [ rdf:type owl:Restriction ;
+    owl:onProperty repr:formalLanguageId ;
+    owl:someValuesFrom rdfs:Literal
+  ] .
+
+
+#################################################################
+# Language/system-specific subclasses (fits current hierarchy)
+#################################################################
+
+### Natural languages
+repr:RussianLanguageRepresentation a owl:Class ;
+  rdfs:subClassOf repr:NaturalLanguageRepresentation ,
+    [ a owl:Restriction ;
+      owl:onProperty repr:languageTag ;
+      owl:hasValue "ru"
+    ] ;
+  rdfs:label "Russian language representation"@en ,
+             "Репрезентация на русском языке"@ru ;
+  rdfs:comment "Natural-language representation expressed in Russian (BCP47: ru)."@en ,
+               "Репрезентация на русском естественном языке (BCP47: ru)."@ru .
+
+repr:EnglishLanguageRepresentation a owl:Class ;
+  rdfs:subClassOf repr:NaturalLanguageRepresentation ,
+    [ a owl:Restriction ;
+      owl:onProperty repr:languageTag ;
+      owl:hasValue "en"
+    ] ;
+  rdfs:label "English language representation"@en ,
+             "Репрезентация на английском языке"@ru ;
+  rdfs:comment "Natural-language representation expressed in English (BCP47: en)."@en ,
+               "Репрезентация на английском естественном языке (BCP47: en)."@ru .
+
+
+### Formal languages / toolchains
+repr:LaTeXRepresentation a owl:Class ;
+  rdfs:subClassOf repr:FormalLanguageRepresentation ,
+    [ a owl:Restriction ;
+      owl:onProperty repr:formalLanguageId ;
+      owl:hasValue "LaTeX"
+    ] ;
+  rdfs:label "LaTeX representation"@en ,
+             "Репрезентация LaTeX"@ru ;
+  rdfs:comment "Formal-language representation intended for LaTeX toolchain."@en ,
+               "Репрезентация формального языка/тулчейна LaTeX."@ru .
+
+repr:Lean4Representation a owl:Class ;
+  rdfs:subClassOf repr:FormalLanguageRepresentation ,
+    [ a owl:Restriction ;
+      owl:onProperty repr:formalLanguageId ;
+      owl:hasValue "Lean4"
+    ] ;
+  rdfs:label "Lean4 representation"@en ,
+             "Репрезентация Lean4"@ru ;
+  rdfs:comment "Formal-language representation intended for Lean4 typechecker/proof checker."@en ,
+               "Репрезентация формальной системы Lean4 (проверка типов/доказательств)."@ru .
+
+repr:PythonRepresentation a owl:Class ;
+  rdfs:subClassOf repr:FormalLanguageRepresentation ,
+    [ a owl:Restriction ;
+      owl:onProperty repr:formalLanguageId ;
+      owl:hasValue "Python"
+    ] ;
+  rdfs:label "Python representation"@en ,
+             "Репрезентация Python"@ru ;
+  rdfs:comment "Formal-language representation intended for Python interpreter/toolchain."@en ,
+               "Репрезентация языка/тулчейна Python."@ru .
+
+repr:JavaRepresentation a owl:Class ;
+  rdfs:subClassOf repr:FormalLanguageRepresentation ,
+    [ a owl:Restriction ;
+      owl:onProperty repr:formalLanguageId ;
+      owl:hasValue "Java"
+    ] ;
+  rdfs:label "Java representation"@en ,
+             "Репрезентация Java"@ru ;
+  rdfs:comment "Formal-language representation intended for Java compiler/toolchain."@en ,
+               "Репрезентация языка/тулчейна Java."@ru .

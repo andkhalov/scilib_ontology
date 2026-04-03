@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="https://scilib.ai/ontology/core/1.0.0" uri="file:///Users/andreykhalov/HULK/PHD/Pre-Doc/Diser_phd/scilib.ai/ontology/v_1_0_0/core/scilib_core_100.ttl"/>
+    <uri name="https://scilib.ai/ontology/interpretation/1.0.0" uri="file:///Users/andreykhalov/HULK/PHD/Pre-Doc/Diser_phd/scilib.ai/ontology/v_1_0_0/interpretation/scilib_interpretation_100.ttl"/>
+    <uri name="https://scilib.ai/ontology/interpretation/math/1.0.0" uri="file:///Users/andreykhalov/HULK/PHD/Pre-Doc/Diser_phd/scilib.ai/ontology/v_1_0_0/interpretation/math/scilib_math_100.ttl"/>
+    <uri name="https://scilib.ai/ontology/representation/1.0.0" uri="file:///Users/andreykhalov/HULK/PHD/Pre-Doc/Diser_phd/scilib.ai/ontology/v_1_0_0/representation/scilib_representation_100.ttl"/>
+    <uri name="https://scilib.ai/ontology/resource/1.0.0" uri="file:///Users/andreykhalov/HULK/PHD/Pre-Doc/Diser_phd/scilib.ai/ontology/v_1_0_0/resource/scilib_resource_100.ttl"/>
+    <uri name="https://scilib.ai/ontology/bridge/1.0.0" uri="file:///Users/andreykhalov/HULK/PHD/Pre-Doc/Diser_phd/scilib.ai/ontology/v_1_0_0/bridge/scilib_bridge_100.ttl"/>
+</catalog>

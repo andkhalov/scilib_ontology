@@ -1,0 +1,583 @@
+@prefix resr: <https://scilib.ai/ontology/resource#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@base <https://scilib.ai/ontology/resource#> .
+
+<https://scilib.ai/ontology/resource> rdf:type owl:Ontology ;
+  owl:versionIRI <https://scilib.ai/ontology/resource/1.0.0> ;
+  dcterms:created "2025-12-29"^^xsd:date ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+  dcterms:publisher "SciLib.ai" ;
+  rdfs:comment "Resource module for managing data storage, embeddings, and computational resources."@en ,
+               "Модуль ресурсов для управления хранилищами данных, эмбеддингами и вычислительными ресурсами."@ru ;
+  rdfs:label "SciLib Resource Ontology"@en ,
+             "Онтология ресурсов SciLib"@ru ;
+  owl:versionInfo "1.0.0" .
+
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+### Embedding-related properties
+
+resr:hasEmbedding rdf:type owl:ObjectProperty ;
+  rdfs:label "has data"@en , "имеет данные"@ru ;
+  rdfs:domain resr:Data ;
+  rdfs:range resr:Embedding ;
+  rdfs:comment "Links a data embeddings (the actual vector values)."@en ,
+               "Связывает данные с эмбеддингом на этих данных"@ru .
+
+resr:hasData rdf:type owl:ObjectProperty ;
+  rdfs:label "has data"@en , "имеет данные"@ru ;
+  rdfs:domain resr:Embedding ;
+  rdfs:range resr:Data ;
+  rdfs:comment "Links an embedding to its data resource (the actual vector values)."@en ,
+               "Связывает эмбеддинг с его ресурсом данных (фактические значения вектора)."@ru .
+
+resr:producedBy rdf:type owl:ObjectProperty ;
+  rdf:type owl:FunctionalProperty ;
+  rdfs:label "produced by"@en , "произведен моделью"@ru ;
+  rdfs:domain resr:ModalityEmbedding ;
+  rdfs:range resr:Model ;
+  rdfs:comment "Links a modality embedding to the model that produced it."@en ,
+               "Связывает эмбеддинг модальности с моделью, которая его создала."@ru .
+
+resr:derivedFrom rdf:type owl:ObjectProperty ;
+  rdfs:label "derived from"@en , "получен из"@ru ;
+  rdfs:domain resr:DerivedEmbedding ;
+  rdfs:range resr:ModalityEmbedding ;
+  rdfs:comment "Links a derived embedding to source modality embeddings it was computed from (e.g., averaged or concatenated)."@en ,
+               "Связывает производный эмбеддинг с исходными эмбеддингами модальностей, из которых он был получен (усреднением, конкатенацией и т.д.)."@ru .
+
+### Model-related properties
+
+resr:hasSpecification rdf:type owl:ObjectProperty ;
+  rdf:type owl:FunctionalProperty ;
+  rdfs:label "has specification"@en , "имеет спецификацию"@ru ;
+  rdfs:domain resr:Model ;
+  rdfs:range resr:ModelSpecification ;
+  rdfs:comment "Links a model to its specification describing architecture, parameters, and characteristics."@en ,
+               "Связывает модель со спецификацией, описывающей архитектуру, параметры и характеристики."@ru .
+
+resr:hasLocator rdf:type owl:ObjectProperty ;
+  rdfs:label "has locator"@en , "имеет локатор"@ru ;
+  rdfs:domain resr:Model ;
+  rdfs:range resr:ModelLocator ;
+  rdfs:comment "Links a model to its locator(s) providing access information (URL, registry, weights location)."@en ,
+               "Связывает модель с локатором(ами), предоставляющими информацию о доступе (URL, реестр, расположение весов)."@ru .
+
+### Data storage properties
+
+resr:storedIn rdf:type owl:ObjectProperty ;
+  rdfs:label "stored in"@en , "хранится в"@ru ;
+  rdfs:domain resr:Data ;
+  rdfs:range resr:StorageBackend ;
+  rdfs:comment "Links data to the storage backend where it resides."@en ,
+               "Связывает данные с бэкендом хранилища, где они расположены."@ru .
+
+resr:hasDataLocation rdf:type owl:ObjectProperty ;
+  rdfs:label "has data location"@en , "имеет расположение данных"@ru ;
+  rdfs:domain resr:Data ;
+  rdfs:range resr:DataLocation ;
+  rdfs:comment "Links data to its specific location descriptor (path, URI, database coordinates)."@en ,
+               "Связывает данные с дескриптором конкретного расположения (путь, URI, координаты в БД)."@ru .
+
+
+
+#################################################################
+#    Data Properties
+#################################################################
+
+### Embedding properties
+
+resr:embeddingDimension rdf:type owl:DatatypeProperty ;
+  rdf:type owl:FunctionalProperty ;
+  rdfs:label "embedding dimension"@en , "размерность эмбеддинга"@ru ;
+  rdfs:domain resr:Embedding ;
+  rdfs:range xsd:nonNegativeInteger ;
+  rdfs:comment "The dimensionality of the embedding vector (e.g., 768, 1536)."@en ,
+               "Размерность вектора эмбеддинга (напр. 768, 1536)."@ru .
+
+resr:embeddingFormat rdf:type owl:DatatypeProperty ;
+  rdfs:label "embedding format"@en , "формат эмбеддинга"@ru ;
+  rdfs:domain resr:Embedding ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Storage format of the embedding (e.g., float32, float16, int8)."@en ,
+               "Формат хранения эмбеддинга (напр. float32, float16, int8)."@ru .
+
+resr:normalizationType rdf:type owl:DatatypeProperty ;
+  rdfs:label "normalization type"@en , "тип нормализации"@ru ;
+  rdfs:domain resr:Embedding ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Type of normalization applied (e.g., L2, unit-norm, standardization)."@en ,
+               "Тип примененной нормализации (напр. L2, unit-norm, стандартизация)."@ru .
+
+resr:derivationMethod rdf:type owl:DatatypeProperty ;
+  rdfs:label "derivation method"@en , "метод деривации"@ru ;
+  rdfs:domain resr:DerivedEmbedding ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Method used to derive this embedding (e.g., 'mean', 'weighted_average', 'concatenation', 'max_pool')."@en ,
+               "Метод, использованный для получения производного эмбеддинга (напр. 'mean', 'weighted_average', 'concatenation', 'max_pool')."@ru .
+
+resr:derivationWeights rdf:type owl:DatatypeProperty ;
+  rdfs:label "derivation weights"@en , "веса при деривации"@ru ;
+  rdfs:domain resr:DerivedEmbedding ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Weights used in derivation (JSON array or similar format) if applicable."@en ,
+               "Веса, использованные при деривации (JSON-массив или аналогичный формат), если применимо."@ru .
+
+### Model properties
+
+resr:modelName rdf:type owl:DatatypeProperty ;
+  rdfs:label "model name"@en , "название модели"@ru ;
+  rdfs:domain resr:Model ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Human-readable name of the model."@en ,
+               "Читаемое название модели."@ru .
+
+resr:modelVersion rdf:type owl:DatatypeProperty ;
+  rdfs:label "model version"@en , "версия модели"@ru ;
+  rdfs:domain resr:Model ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Version identifier of the model (e.g., v2.1, 2024-01)."@en ,
+               "Идентификатор версии модели (напр. v2.1, 2024-01)."@ru .
+
+resr:modelFamily rdf:type owl:DatatypeProperty ;
+  rdfs:label "model family"@en , "семейство модели"@ru ;
+  rdfs:domain resr:Model ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Family or series this model belongs to (e.g., BERT, GPT, CLIP)."@en ,
+               "Семейство или серия, к которой принадлежит модель (напр. BERT, GPT, CLIP)."@ru .
+
+resr:modelType rdf:type owl:DatatypeProperty ;
+  rdfs:label "model type"@en , "тип модели"@ru ;
+  rdfs:domain resr:Model ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Type of model (e.g., transformer, CNN, RNN, hybrid)."@en ,
+               "Тип модели (напр. transformer, CNN, RNN, hybrid)."@ru .
+
+### Model specification properties
+
+resr:architectureDescription rdf:type owl:DatatypeProperty ;
+  rdfs:label "architecture description"@en , "описание архитектуры"@ru ;
+  rdfs:domain resr:ModelSpecification ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Detailed description of model architecture."@en ,
+               "Детальное описание архитектуры модели."@ru .
+
+resr:parameterCount rdf:type owl:DatatypeProperty ;
+  rdfs:label "parameter count"@en , "количество параметров"@ru ;
+  rdfs:domain resr:ModelSpecification ;
+  rdfs:range xsd:nonNegativeInteger ;
+  rdfs:comment "Total number of trainable parameters in the model."@en ,
+               "Общее количество обучаемых параметров модели."@ru .
+
+resr:inputModality rdf:type owl:DatatypeProperty ;
+  rdfs:label "input modality"@en , "входная модальность"@ru ;
+  rdfs:domain resr:ModelSpecification ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Type of input modality the model accepts (text, image, audio, multimodal)."@en ,
+               "Тип входной модальности, которую принимает модель (текст, изображение, аудио, мультимодальная)."@ru .
+
+resr:outputDimension rdf:type owl:DatatypeProperty ;
+  rdfs:label "output dimension"@en , "выходная размерность"@ru ;
+  rdfs:domain resr:ModelSpecification ;
+  rdfs:range xsd:nonNegativeInteger ;
+  rdfs:comment "Dimensionality of the model's output embeddings."@en ,
+               "Размерность выходных эмбеддингов модели."@ru .
+
+resr:trainingDataset rdf:type owl:DatatypeProperty ;
+  rdfs:label "training dataset"@en , "датасет для обучения"@ru ;
+  rdfs:domain resr:ModelSpecification ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Description or identifier of the training dataset."@en ,
+               "Описание или идентификатор датасета для обучения."@ru .
+
+resr:trainingObjective rdf:type owl:DatatypeProperty ;
+  rdfs:label "training objective"@en , "задача обучения"@ru ;
+  rdfs:domain resr:ModelSpecification ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Training objective or loss function (e.g., contrastive loss, cross-entropy)."@en ,
+               "Целевая функция или функция потерь при обучении (напр. contrastive loss, cross-entropy)."@ru .
+
+### Model locator properties
+
+resr:locatorURI rdf:type owl:DatatypeProperty ;
+  rdfs:label "locator URI"@en , "URI локатора"@ru ;
+  rdfs:domain resr:ModelLocator ;
+  rdfs:range xsd:anyURI ;
+  rdfs:comment "URI pointing to the model's location (HuggingFace, S3, registry, etc.)."@en ,
+               "URI, указывающий на расположение модели (HuggingFace, S3, реестр и т.д.)."@ru .
+
+
+#################################################################
+#    Data properties for DataLocation specifics
+#################################################################
+
+### For Qdrant vector DB
+resr:collectionName rdf:type owl:DatatypeProperty ;
+  rdfs:label "collection name"@en , "имя коллекции"@ru ;
+  rdfs:domain resr:DataLocation ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Name of the vector database collection (e.g., Qdrant collection)."@en ,
+               "Имя коллекции в векторной базе данных (напр. коллекция Qdrant)."@ru .
+
+resr:pointId rdf:type owl:DatatypeProperty ;
+  rdfs:label "point ID"@en , "ID точки"@ru ;
+  rdfs:domain resr:DataLocation ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Unique identifier of a point/record in vector database."@en ,
+               "Уникальный идентификатор точки/записи в векторной базе данных."@ru .
+
+### For S3/MinIO object storage
+resr:bucket rdf:type owl:DatatypeProperty ;
+  rdfs:label "bucket"@en , "бакет"@ru ;
+  rdfs:domain resr:DataLocation ;
+  rdfs:range xsd:string ;
+  rdfs:comment "S3/MinIO bucket name."@en ,
+               "Имя бакета S3/MinIO."@ru .
+
+resr:objectKey rdf:type owl:DatatypeProperty ;
+  rdfs:label "object key"@en , "ключ объекта"@ru ;
+  rdfs:domain resr:DataLocation ;
+  rdfs:range xsd:string ;
+  rdfs:comment "S3/MinIO object key (path within bucket)."@en ,
+               "Ключ объекта S3/MinIO (путь внутри бакета)."@ru .
+
+### For PostgreSQL column reference
+resr:columnName rdf:type owl:DatatypeProperty ;
+  rdfs:label "column name"@en , "имя столбца"@ru ;
+  rdfs:domain resr:DataLocation ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Database column name containing the data."@en ,
+               "Имя столбца базы данных, содержащего данные."@ru .
+
+               
+### Data properties
+
+resr:dataType rdf:type owl:DatatypeProperty ;
+  rdfs:label "data type"@en , "тип данных"@ru ;
+  rdfs:domain resr:Data ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Semantic type of the data (e.g., 'vector_embedding', 'text_corpus', 'image_file', 'audio_waveform')."@en ,
+               "Семантический тип данных (напр. 'vector_embedding', 'text_corpus', 'image_file', 'audio_waveform')."@ru .
+
+resr:mimeType rdf:type owl:DatatypeProperty ;
+  rdfs:label "MIME type"@en , "MIME-тип"@ru ;
+  rdfs:domain resr:Data ;
+  rdfs:range xsd:string ;
+  rdfs:comment "MIME type of the data (e.g., 'application/json', 'image/png', 'audio/wav')."@en ,
+               "MIME-тип данных (напр. 'application/json', 'image/png', 'audio/wav')."@ru .
+
+resr:sizeBytes rdf:type owl:DatatypeProperty ;
+  rdfs:label "size in bytes"@en , "размер в байтах"@ru ;
+  rdfs:domain resr:Data ;
+  rdfs:range xsd:nonNegativeInteger ;
+  rdfs:comment "Size of the data in bytes."@en ,
+               "Размер данных в байтах."@ru .
+
+resr:checksum rdf:type owl:DatatypeProperty ;
+  rdfs:label "checksum"@en , "контрольная сумма"@ru ;
+  rdfs:domain resr:Data ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Cryptographic hash of the data for integrity verification (e.g., SHA-256)."@en ,
+               "Криптографический хеш данных для проверки целостности (напр. SHA-256)."@ru .
+
+resr:checksumAlgorithm rdf:type owl:DatatypeProperty ;
+  rdfs:label "checksum algorithm"@en , "алгоритм контрольной суммы"@ru ;
+  rdfs:domain resr:Data ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Algorithm used to compute checksum (e.g., 'SHA-256', 'MD5', 'SHA-512')."@en ,
+               "Алгоритм, использованный для вычисления контрольной суммы (напр. 'SHA-256', 'MD5', 'SHA-512')."@ru .
+
+resr:dataVersion rdf:type owl:DatatypeProperty ;
+  rdfs:label "data version"@en , "версия данных"@ru ;
+  rdfs:domain resr:Data ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Version identifier for the data."@en ,
+               "Идентификатор версии данных."@ru .
+
+resr:createdAt rdf:type owl:DatatypeProperty ;
+  rdfs:label "created at"@en , "создано в"@ru ;
+  rdfs:domain resr:Data ;
+  rdfs:range xsd:dateTime ;
+  rdfs:comment "Timestamp when the data was created."@en ,
+               "Временная метка создания данных."@ru .
+
+resr:lastModified rdf:type owl:DatatypeProperty ;
+  rdfs:label "last modified"@en , "последнее изменение"@ru ;
+  rdfs:domain resr:Data ;
+  rdfs:range xsd:dateTime ;
+  rdfs:comment "Timestamp of the last modification."@en ,
+               "Временная метка последнего изменения."@ru .
+
+### Storage backend properties
+
+resr:storageType rdf:type owl:DatatypeProperty ;
+  rdfs:label "storage type"@en , "тип хранилища"@ru ;
+  rdfs:domain resr:StorageBackend ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Type of storage backend (e.g., 'postgresql', 's3', 'minio', 'redis', 'filesystem', 'qdrant', 'weaviate')."@en ,
+               "Тип бэкенда хранилища (напр. 'postgresql', 's3', 'minio', 'redis', 'filesystem', 'qdrant', 'weaviate')."@ru .
+
+resr:connectionString rdf:type owl:DatatypeProperty ;
+  rdfs:label "connection string"@en , "строка подключения"@ru ;
+  rdfs:domain resr:StorageBackend ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Connection string or endpoint for the storage backend (store securely!)."@en ,
+               "Строка подключения или эндпоинт для бэкенда хранилища (хранить безопасно!)."@ru .
+
+
+### Data location properties
+
+resr:locationPath rdf:type owl:DatatypeProperty ;
+  rdfs:label "location path"@en , "путь расположения"@ru ;
+  rdfs:domain resr:DataLocation ;
+  rdfs:range xsd:string ;
+  rdfs:comment "File path, S3 key, or database table/collection path."@en ,
+               "Путь к файлу, ключ S3 или путь к таблице/коллекции базы данных."@ru .
+
+resr:locationURI rdf:type owl:DatatypeProperty ;
+  rdfs:label "location URI"@en , "URI расположения"@ru ;
+  rdfs:domain resr:DataLocation ;
+  rdfs:range xsd:anyURI ;
+  rdfs:comment "Full URI for accessing the data."@en ,
+               "Полный URI для доступа к данным."@ru .
+
+resr:databaseName rdf:type owl:DatatypeProperty ;
+  rdfs:label "database name"@en , "имя базы данных"@ru ;
+  rdfs:domain resr:DataLocation ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Name of the database if applicable."@en ,
+               "Имя базы данных, если применимо."@ru .
+
+resr:tableName rdf:type owl:DatatypeProperty ;
+  rdfs:label "table name"@en , "имя таблицы"@ru ;
+  rdfs:domain resr:DataLocation ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Name of the table or collection."@en ,
+               "Имя таблицы или коллекции."@ru .
+
+resr:rowIdentifier rdf:type owl:DatatypeProperty ;
+  rdfs:label "row identifier"@en , "идентификатор строки"@ru ;
+  rdfs:domain resr:DataLocation ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Primary key or row identifier for database entries."@en ,
+               "Первичный ключ или идентификатор строки для записей в базе данных."@ru .
+
+
+
+#################################################################
+#    Classes
+#################################################################
+
+### Data classes
+
+resr:Data rdf:type owl:Class ;
+  rdfs:label "Data"@en , "Данные"@ru ;
+  rdfs:comment "Represents actual data stored in some backend with metadata about type, location, version, and integrity."@en ,
+               "Представляет фактические данные, хранящиеся в каком-либо бэкенде, с метаданными о типе, расположении, версии и целостности."@ru .
+
+resr:StorageBackend rdf:type owl:Class ;
+  rdfs:label "Storage Backend"@en , "Бэкенд хранилища"@ru ;
+  rdfs:comment "A storage system where data is persisted (database, object storage, file system, vector database)."@en ,
+               "Система хранения, где данные сохраняются (база данных, объектное хранилище, файловая система, векторная БД)."@ru .
+
+resr:DataLocation rdf:type owl:Class ;
+  rdfs:label "Data Location"@en , "Расположение данных"@ru ;
+  rdfs:comment "Specific location descriptor for data within a storage backend (path, URI, database coordinates)."@en ,
+               "Специфический дескриптор расположения данных внутри бэкенда хранилища (путь, URI, координаты в БД)."@ru .
+
+### Embedding classes
+
+resr:Embedding rdf:type owl:Class ;
+  rdfs:label "Embedding"@en , "Эмбеддинг"@ru ;
+  rdfs:comment "A vector embedding representation serving as a resource. Base class for modality and derived embeddings."@en ,
+               "Векторное эмбеддинг-представление, выступающее в качестве ресурса. Базовый класс для эмбеддингов модальностей и производных эмбеддингов."@ru .
+
+resr:ModalityEmbedding rdf:type owl:Class ;
+  rdfs:subClassOf resr:Embedding ;
+  rdfs:label "Modality Embedding"@en , "Эмбеддинг модальности"@ru ;
+  rdfs:comment "An embedding directly associated with a specific modality, produced by a particular model."@en ,
+               "Эмбеддинг, напрямую связанный с конкретной модальностью, произведенный определенной моделью."@ru .
+
+resr:DerivedEmbedding rdf:type owl:Class ;
+  rdfs:subClassOf resr:Embedding ;
+  rdfs:label "Derived Embedding"@en , "Производный эмбеддинг"@ru ;
+  rdfs:comment "An embedding computed from one or more modality embeddings (e.g., by averaging, concatenation, or weighted combination). Not directly tied to any single modality but can be traced back through source embeddings."@en ,
+               "Эмбеддинг, вычисленный из одного или нескольких эмбеддингов модальностей (напр. усреднением, конкатенацией или взвешенной комбинацией). Не привязан напрямую к какой-либо модальности, но может быть прослежен до них через исходные эмбеддинги."@ru .
+
+### Model classes
+
+resr:Model rdf:type owl:Class ;
+  rdfs:label "Model"@en , "Модель"@ru ;
+  rdfs:comment "A machine learning model or algorithm capable of producing embeddings or processing data."@en ,
+               "Модель машинного обучения или алгоритм, способный создавать эмбеддинги или обрабатывать данные."@ru .
+
+resr:ModelSpecification rdf:type owl:Class ;
+  rdfs:label "Model Specification"@en , "Спецификация модели"@ru ;
+  rdfs:comment "Detailed specification of a model including architecture, parameters, training details, and capabilities."@en ,
+               "Детальная спецификация модели, включая архитектуру, параметры, детали обучения и возможности."@ru .
+
+resr:ModelLocator rdf:type owl:Class ;
+  rdfs:label "Model Locator"@en , "Локатор модели"@ru ;
+  rdfs:comment "Information for locating and accessing a model (registry, URI, weights location, credentials)."@en ,
+               "Информация для определения местоположения и доступа к модели (реестр, URI, расположение весов, учетные данные)."@ru .
+
+
+#################################################################
+#    Logical Restrictions and Axioms
+#################################################################
+
+### Modality Embedding Constraints
+
+resr:ModalityEmbedding rdfs:subClassOf
+  [ rdf:type owl:Restriction ;
+    owl:onProperty resr:producedBy ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass resr:Model
+  ] ,
+  [ rdf:type owl:Restriction ;
+    owl:onProperty resr:embeddingDimension ;
+    owl:someValuesFrom xsd:nonNegativeInteger
+  ] .
+
+### Derived Embedding Constraints
+
+resr:DerivedEmbedding rdfs:subClassOf
+  [ rdf:type owl:Restriction ;
+    owl:onProperty resr:derivedFrom ;
+    owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass resr:ModalityEmbedding
+  ] ,
+  [ rdf:type owl:Restriction ;
+    owl:onProperty resr:derivationMethod ;
+    owl:someValuesFrom xsd:string
+  ] .
+
+### Model Constraints
+
+resr:Model rdfs:subClassOf
+  [ rdf:type owl:Restriction ;
+    owl:onProperty resr:hasSpecification ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass resr:ModelSpecification
+  ] ,
+  [ rdf:type owl:Restriction ;
+    owl:onProperty resr:hasLocator ;
+    owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass resr:ModelLocator
+  ] ,
+  [ rdf:type owl:Restriction ;
+    owl:onProperty resr:modelName ;
+    owl:someValuesFrom xsd:string
+  ] .
+
+### Data Constraints
+
+resr:Data rdfs:subClassOf
+  [ rdf:type owl:Restriction ;
+    owl:onProperty resr:dataType ;
+    owl:someValuesFrom xsd:string
+  ] ,
+  [ rdf:type owl:Restriction ;
+    owl:onProperty resr:hasDataLocation ;
+    owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass resr:DataLocation
+  ] ,
+  [ rdf:type owl:Restriction ;
+    owl:onProperty resr:checksum ;
+    owl:maxCardinality "1"^^xsd:nonNegativeInteger
+  ] .
+
+### Model Specification Constraints
+
+resr:ModelSpecification rdfs:subClassOf
+  [ rdf:type owl:Restriction ;
+    owl:onProperty resr:outputDimension ;
+    owl:someValuesFrom xsd:nonNegativeInteger
+  ] .
+
+### Data Location Constraints
+
+resr:DataLocation rdfs:subClassOf
+  [ rdf:type owl:Restriction ;
+    owl:onProperty resr:locationPath ;
+    owl:minCardinality "1"^^xsd:nonNegativeInteger
+  ] .
+
+### ModalityEmbedding links back to Data
+resr:ModalityEmbedding rdfs:subClassOf
+  [ rdf:type owl:Restriction ;
+    owl:onProperty resr:hasData ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass resr:Data
+  ] .
+
+### DerivedEmbedding also links to Data
+resr:DerivedEmbedding rdfs:subClassOf
+  [ rdf:type owl:Restriction ;
+    owl:onProperty resr:hasData ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass resr:Data
+  ] .
+
+
+
+
+### Disjointness Axioms
+
+resr:ModalityEmbedding owl:disjointWith resr:DerivedEmbedding .
+
+resr:Data owl:disjointWith resr:Embedding .
+
+resr:Data owl:disjointWith resr:Model .
+
+resr:Embedding owl:disjointWith resr:Model .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+### Example Storage Backends
+
+resr:postgresqlBackend rdf:type resr:StorageBackend ;
+  rdfs:label "PostgreSQL Backend"@en , "Бэкенд PostgreSQL"@ru ;
+  resr:storageType "postgresql" .
+
+resr:s3Backend rdf:type resr:StorageBackend ;
+  rdfs:label "S3 Backend"@en , "Бэкенд S3"@ru ;
+  resr:storageType "s3" .
+
+resr:qdrantBackend rdf:type resr:StorageBackend ;
+  rdfs:label "Qdrant Vector DB Backend"@en , "Бэкенд Qdrant Vector DB"@ru ;
+  resr:storageType "qdrant" .
+
+resr:SciLibMath_v1 rdf:type resr:Model ;
+  rdfs:label "Multimodal SciLibMath v1"@en , "Мультимодальная SciLibMath v1"@ru ;
+  resr:modelName "SciLibMath v1" .
+
+### Example Derivation Methods
+
+resr:meanAggregation rdf:type owl:NamedIndividual ;
+  rdfs:label "Mean Aggregation"@en , "Усреднение"@ru ;
+  rdfs:comment "Averaging method for deriving embeddings"@en ,
+               "Метод усреднения для получения производных эмбеддингов"@ru .
+
+resr:concatenation rdf:type owl:NamedIndividual ;
+  rdfs:label "Concatenation"@en , "Конкатенация"@ru ;
+  rdfs:comment "Concatenation method for deriving embeddings"@en ,
+               "Метод конкатенации для получения производных эмбеддингов"@ru .
+
+resr:weightedAverage rdf:type owl:NamedIndividual ;
+  rdfs:label "Weighted Average"@en , "Взвешенное среднее"@ru ;
+  rdfs:comment "Weighted averaging method for deriving embeddings"@en ,
+               "Метод взвешенного усреднения для получения производных эмбеддингов"@ru .
