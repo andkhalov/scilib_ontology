@@ -1,0 +1,66 @@
+{
+  "title": "SciLib Ontology",
+  "description": "A modular OWL 2 DL ontology for representing scientific knowledge with a domain-invariant three-level architecture (Interpretation / Representation / Resource). The mathematics domain module (660 subclasses extracted from Mathlib's directory taxonomy with bilingual EN/RU annotations) is the first complete instantiation.",
+  "upload_type": "dataset",
+  "license": "CC-BY-4.0",
+  "version": "1.0.0",
+  "language": "eng",
+  "access_right": "open",
+  "keywords": [
+    "ontology",
+    "knowledge graph",
+    "OWL 2 DL",
+    "formal mathematics",
+    "Mathlib",
+    "Lean 4",
+    "RDF",
+    "scientific knowledge",
+    "semantic web",
+    "three-level architecture"
+  ],
+  "creators": [
+    {
+      "name": "Khalov, Andrey P.",
+      "affiliation": "Moscow Institute of Physics and Technology (MIPT); Federal Research Center \"Computer Science and Control\" of the Russian Academy of Sciences",
+      "orcid": "0009-0005-4584-8245"
+    },
+    {
+      "name": "Ataeva, Olga M.",
+      "affiliation": "Federal Research Center \"Computer Science and Control\" of the Russian Academy of Sciences",
+      "orcid": "0000-0003-0367-5575"
+    },
+    {
+      "name": "Tuchkova, Natalia P.",
+      "affiliation": "Federal Research Center \"Computer Science and Control\" of the Russian Academy of Sciences",
+      "orcid": "0000-0001-5357-9640"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/andkhalov/SciLib-GRC21",
+      "relation": "isReferencedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/andkhalov/scilibrumodal-v2",
+      "relation": "isReferencedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.20034395",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://scilibai.ru/products/mathlib/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "communities": [
+    {
+      "identifier": "iswc"
+    }
+  ],
+  "notes": "Copyright (c) 2026 Andrey P. Khalov, Olga M. Ataeva, Natalia P. Tuchkova. Distributed under CC-BY-4.0 (see license field)."
+}
