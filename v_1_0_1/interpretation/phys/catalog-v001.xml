@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="https://scilib.ai/ontology/interpretation/1.0.0" uri="../../../v_1_0_0/interpretation/scilib_interpretation_100.ttl"/>
+</catalog>

@@ -1,0 +1,18 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@base <https://scilib.ai/ontology/full#> .
+
+<https://scilib.ai/ontology/full> rdf:type owl:Ontology ;
+    owl:versionIRI <https://scilib.ai/ontology/full/1.0.1> ;
+    owl:imports <https://scilib.ai/ontology/bridge/1.0.1> ;
+    dcterms:created "2025-12-16"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:publisher "SciLib.ai" ;
+    rdfs:label "SciLib Full Ontology"@en ,
+               "Центральный модуль онтологии SciLib"@ru ;
+    rdfs:comment "Full module for release 1.0.1. Imports Bridge 1.0.1, which imports Core, Interpretation, Math, Physics, Representation and Resource. No classes are declared here. The physics module adds the Physlib domain taxonomy; it does not load the Physlib dependency graph."@en ,
+                 "Центральный модуль релиза 1.0.1. Импортирует мост 1.0.1, который импортирует ядро, интерпретацию, математику, физику, репрезентацию и ресурсы. Классы здесь не объявляются. Модуль физики добавляет таксономию доменов Physlib и не загружает граф зависимостей Physlib."@ru ;
+    owl:versionInfo "1.0.1" .
