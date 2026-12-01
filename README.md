@@ -2,7 +2,7 @@
 
 A modular OWL 2 DL ontology for multi-level representation of scientific knowledge.
 
-**Version:** 1.0.0
+**Version:** 1.0.1
 **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 **Namespace:** `https://scilib.ai/ontology/`
 **DL fragment:** ALCHIQ(D)
@@ -22,7 +22,7 @@ This separation ensures that meaning, form, and data are never conflated. A sing
 ## Module Architecture
 
 ```
-SciLib 1.0.0
+SciLib 1.0.1
   |
   Full  (entry point, no classes)
   |
@@ -30,6 +30,7 @@ SciLib 1.0.0
   |--- imports ---> Core
   |--- imports ---> Interpretation
   |                   |--- Math (670 domain subclasses)
+  |                   |--- Phys (229 directory classes + Physics individual)
   |--- imports ---> Representation
   |--- imports ---> Resource
 ```
@@ -69,6 +70,15 @@ SciLib 1.0.0
 - Each subclass annotated by GPT-5.2 with provenance: `aiAuthor`, `aiReasoning`, `confidence`
 - Semantic properties between domain instances: `isSpecializationOf`, `isGeneralizationOf`
 
+### Physics Domain (`v_1_0_1/interpretation/phys/scilib_phys_101.ttl`)
+- **229 classes** and one individual, `phys:Physics`, typed as `interp:Domain`
+- Domain taxonomy for physics, taken from the Physlib directory tree at commit `89365c87` and named with the academic section, in English and Russian
+- `phys:Physics` is the domain individual. It is not a class and it is not a node of the Physlib declaration graph
+- `rdfs:subClassOf` follows the directory parent. Top-level sections subclass `interp:Domain`. `suggestedParentConceptEn` / `suggestedParentConceptRu` record the academic parent when it differs (fluid dynamics under continuum mechanics, lattice QFT under quantum field theory, units under metrology)
+- `Mathematics` and `Meta` are classes outside the physics sections and are disjoint from each other
+- `phys:bfoReading` says what the field studies in BFO (process, quality, region, material entity, generically dependent continuant). It is an annotation, not a subclass axiom: a domain is not itself a BFO process or object
+- The Physlib dependency graph is not in this module. Declarations and `usesInType` / `usesInValue` edges stay a separate graph
+
 ### Representation (`representation/scilib_representation_100.ttl`)
 - **517 lines** | 32 classes | 5 object properties | 36 datatype properties
 - Key classes: `Representation`, `Modality` (with subclasses `TextModality`, `VisualModality`, `AudioModality`), `NaturalLanguage`, `FormalLanguage`, `ExecutionContext`, `BuildRecipe`, `Specification`, `ImportSpecification`, `ValidationResult`
@@ -99,10 +109,14 @@ SciLib 1.0.0
 ## Usage
 
 ### Loading in Protege
-Open `full/scilib_full_100.ttl`. Protege will follow owl:imports to load all modules.
+Release 1.0.0: open `v_1_0_0/full/scilib_full_100.ttl`.
+
+Release 1.0.1: open `v_1_0_1/full/scilib_full_101.ttl`. The catalog next to each file maps version IRIs onto local modules, including `interpretation/phys`. Protege follows `owl:imports` from Full to Bridge and from Bridge to Physics.
 
 ### Loading in GraphDB
-Import `merged_051226/scilib_merged_050126.ttl` (single pre-merged file containing all modules).
+Release 1.0.0: import `v_1_0_0/merged_051226/scilib_merged_050126.ttl`.
+
+Release 1.0.1: import `v_1_0_1/merged/scilib_merged_101.ttl` (single pre-merged file). This is the TBox only. Do not replace the 1.0.0 named graph until the 1.0.1 graph has been checked; the 1.0.0 file remains the rollback. The Physlib declaration graph is a separate named graph and is not part of this merge.
 
 ### Querying
 
@@ -131,6 +145,8 @@ LIMIT 100
 | Annotation properties | 13 (8 + 5) |
 | Math domain subclasses | 670 |
 | DL expressivity | ALCHIQ(D) |
+
+Release 1.0.1 adds 229 physics section classes and the domain individual `phys:Physics`. HermiT classifies the flattened 1.0.1 ontology as consistent, with no unsatisfiable class. The counts above are the 1.0.0 baseline.
 
 ## Materialized Knowledge Graph
 

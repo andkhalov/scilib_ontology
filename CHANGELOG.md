@@ -1,5 +1,24 @@
 # Changelog
 
+# SciLib Ontology v1.0.1
+
+Adds the physics domain module without changing the namespace `https://scilib.ai/ontology/`.
+
+## What changed
+
+- New module `v_1_0_1/interpretation/phys/scilib_phys_101.ttl`: 229 Physlib directory classes. `phys:Physics` is an individual of `interp:Domain`, not a class and not a node of the declaration graph.
+- Labels and comments are in English and Russian and use academic section names. Directory nesting stays in `rdfs:subClassOf`. Top-level sections subclass `interp:Domain`.
+- Supporting mathematics (`phys:Mathematics`) and library tooling (`phys:Meta`) are classes outside the physics sections and are disjoint from each other.
+- `phys:bfoReading` records a BFO reading of what each field studies. It does not import BFO and does not assert that a domain is a process, quality or material entity.
+- Bridge 1.0.1 imports the physics module. Full 1.0.1 imports that bridge. `v_1_0_1/merged/scilib_merged_101.ttl` is the flattened file.
+- The Physlib dependency graph is not loaded into the TBox.
+- HermiT 1.0.1 classification of the flattened ontology: consistent, no unsatisfiable classes. The same check on flattened 1.0.0 is also consistent.
+- Release 1.0.0 files under `v_1_0_0/` are unchanged.
+
+## Rollback
+
+Load `v_1_0_0/merged_051226/scilib_merged_050126.ttl` again. Namespace and module IRIs of 1.0.0 are untouched.
+
 # SciLib Ontology v1.0.0
 
 First public release of the SciLib ontology
