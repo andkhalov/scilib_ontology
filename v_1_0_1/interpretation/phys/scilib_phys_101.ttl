@@ -18,8 +18,8 @@
     phys:sourceCommit "89365c87643c000fa95262a07a9cf8498afef719" ;
     rdfs:label "Physics Domain Taxonomy"@en ,
                "Таксономия физического домена"@ru ;
-    rdfs:comment "Physics domain taxonomy aligned with the Physlib directory tree and with academic names of physics sections. Classes are fields of inquiry, subclasses of interp:Domain. BFO is used only as a reading of what a field studies: a domain class is not itself a BFO process, quality, region or material entity. Mathematics and library infrastructure are disjoint from Physics. This module does not contain the Physlib dependency graph."@en ,
-                 "Таксономия физического домена, согласованная с деревом каталогов Physlib и с академическими названиями разделов физики. Классы — области исследования, подклассы interp:Domain. BFO используется только как чтение того, что изучает область: класс домена сам не является процессом, качеством, областью или материальной сущностью BFO. Математика и инфраструктура библиотеки дизъюнктны с физикой. Этот модуль не содержит граф зависимостей Physlib."@ru ;
+    rdfs:comment "Physics domain taxonomy aligned with the Physlib directory tree and with academic names of physics sections. Section classes are fields of inquiry and subclasses of interp:Domain. phys:Physics is the domain individual, not a class and not a node of the declaration graph. BFO is used only as a reading of what a field studies: a domain class is not itself a BFO process, quality, region or material entity. Supporting mathematics and library infrastructure are disjoint classes and are not physics sections. This module does not contain the Physlib dependency graph."@en ,
+                 "Таксономия физического домена, согласованная с деревом каталогов Physlib и с академическими названиями разделов физики. Классы разделов — области исследования и подклассы interp:Domain. phys:Physics — индивид домена, а не класс и не узел графа объявлений. BFO используется только как чтение того, что изучает область: класс домена сам не является процессом, качеством, областью или материальной сущностью BFO. Служебная математика и инфраструктура библиотеки — дизъюнктные классы и не входят в разделы физики. Этот модуль не содержит граф зависимостей Physlib."@ru ;
     rdfs:seeAlso <http://purl.obolibrary.org/obo/bfo.owl> ;
     owl:versionInfo "1.0.1" .
 
@@ -42,20 +42,19 @@ phys:sourceLibrary rdf:type owl:AnnotationProperty ;
 phys:sourceCommit rdf:type owl:AnnotationProperty ;
     rdfs:label "Source commit"@en , "Коммит источника"@ru .
 
-phys:Physics rdf:type owl:Class ;
-    rdfs:subClassOf interp:Domain ;
+phys:Physics rdf:type owl:NamedIndividual , interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Physics"@en , "Физика"@ru ;
-    rdfs:comment "Physics as a field of inquiry. Subclasses follow the Physlib library and carry academic section names. The class is not a BFO material entity or process."@en ,
-                 "Физика как область исследования. Подклассы следуют библиотеке Physlib и носят академические имена разделов. Класс не является материальной сущностью или процессом BFO."@ru ;
+    rdfs:comment "Physics as the domain individual of this module. Section classes subclass interp:Domain and carry academic section names. The individual lives in the ontology module and is not a node of the Physlib declaration graph."@en ,
+                 "Физика как индивид домена этого модуля. Классы разделов являются подклассами interp:Domain и носят академические имена разделов. Индивид лежит в модуле онтологии и не является узлом графа объявлений Physlib."@ru ;
     phys:bfoReading "A field of inquiry about processes, qualities and regions of the physical world. The field itself is information about those entities, not one of them."@en ,
                     "Область исследования о процессах, качествах и областях физического мира. Сама область — сведения об этих сущностях, а не одна из них."@ru ;
     rdfs:seeAlso <http://purl.obolibrary.org/obo/BFO_0000015> .
 
 ###  https://scilib.ai/ontology/interpretation/phys#ClassicalFieldTheory
 phys:ClassicalFieldTheory rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Classical field theory"@en ,
@@ -123,7 +122,7 @@ phys:ClassicalFieldTheory.Local rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#ClassicalMechanics
 phys:ClassicalMechanics rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Classical mechanics"@en ,
@@ -473,7 +472,7 @@ phys:ClassicalMechanics.WaveEquation rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#CondensedMatter
 phys:CondensedMatter rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Condensed matter physics"@en ,
@@ -662,7 +661,7 @@ phys:CondensedMatter.Topology rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#Cosmology
 phys:Cosmology rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Cosmology"@en ,
@@ -715,7 +714,7 @@ phys:Cosmology.FLRW.SpecificCases rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#Electromagnetism
 phys:Electromagnetism rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Electromagnetism"@en ,
@@ -904,7 +903,7 @@ phys:Electromagnetism.Vacuum rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#FluidDynamics
 phys:FluidDynamics rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Fluid dynamics"@en ,
@@ -991,7 +990,7 @@ phys:FluidDynamics.ThermodynamicCauchyFlow rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#LatticeQFT
 phys:LatticeQFT rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Lattice quantum field theory"@en ,
@@ -1505,7 +1504,7 @@ phys:Meta.TODO rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#Optics
 phys:Optics rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Optics"@en ,
@@ -1539,7 +1538,7 @@ phys:Optics.Polarization rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#Particles
 phys:Particles rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Particle physics"@en ,
@@ -2053,7 +2052,7 @@ phys:Particles.SuperSymmetry.SU5.ChargeSpectrum.MinimallyAllowsTerm rdf:type owl
 
 ###  https://scilib.ai/ontology/interpretation/phys#ProbabilisticTheory
 phys:ProbabilisticTheory rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Generalized probabilistic theories"@en ,
@@ -2226,7 +2225,7 @@ phys:ProbabilisticTheory.Weight rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#QFT
 phys:QFT rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Quantum field theory"@en ,
@@ -2519,7 +2518,7 @@ phys:QFT.QED.AnomalyCancellation.Odd rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#QuantumMechanics
 phys:QuantumMechanics rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Quantum mechanics"@en ,
@@ -2861,7 +2860,7 @@ phys:QuantumMechanics.RectangularBarrier rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#Relativity
 phys:Relativity rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Relativity"@en ,
@@ -3492,7 +3491,7 @@ phys:Relativity.Tensors.TensorSpecies rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#SpaceAndTime
 phys:SpaceAndTime rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Space and time"@en ,
@@ -3732,7 +3731,7 @@ phys:SpaceAndTime.WaveVectorSpace rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#StatisticalMechanics
 phys:StatisticalMechanics rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Statistical mechanics"@en ,
@@ -3785,7 +3784,7 @@ phys:StatisticalMechanics.MicroCanonicalEnsemble rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#StringTheory
 phys:StringTheory rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "String theory"@en ,
@@ -3904,7 +3903,7 @@ phys:StringTheory.FTheory.SU5.Quanta rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#Thermodynamics
 phys:Thermodynamics rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Thermodynamics"@en ,
@@ -3957,7 +3956,7 @@ phys:Thermodynamics.Temperature rdf:type owl:Class ;
 
 ###  https://scilib.ai/ontology/interpretation/phys#Units
 phys:Units rdf:type owl:Class ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     <http://purl.org/dc/elements/1.1/creator> "ivsinyakov" ;
     <http://purl.org/dc/elements/1.1/date> "2026-11-28T12:00:00Z"^^xsd:dateTime ;
     rdfs:label "Physical dimensions and units"@en ,
@@ -3992,8 +3991,6 @@ phys:Units.WithDim rdf:type owl:Class ;
     phys:bfoReading "This class is a field of inquiry over generically dependent continuants (BFO_0000031): symbolic systems of dimensions and units, not the physical qualities they measure."@en ,
                     "Этот класс — область исследования родовито зависимых континуантов (BFO_0000031): символических систем размерностей и единиц, а не физических качеств, которые они измеряют."@ru .
 
-phys:Physics owl:disjointWith phys:Mathematics .
-phys:Physics owl:disjointWith phys:Meta .
 phys:Mathematics owl:disjointWith phys:Meta .
 
 phys:Mathematics rdfs:seeAlso math:Math .

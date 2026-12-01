@@ -3,7 +3,8 @@
 The module follows the Mathlib pattern in ``interpretation/math``:
 
 * one OWL class per Physlib directory;
-* ``rdfs:subClassOf`` follows the directory parent;
+* ``phys:Physics`` is an individual of ``interp:Domain``, not a class;
+* ``rdfs:subClassOf`` follows the directory parent, and top-level sections subclass ``interp:Domain``;
 * English and Russian labels and comments use academic section names;
 * ``suggestedParentConcept*`` records the academic parent when it is not the folder parent;
 * BFO is a reading of what the domain studies, not a superclass.
@@ -852,15 +853,6 @@ def directories() -> list[str]:
     return sorted(found)
 
 
-def root_kind(path: str) -> str:
-    top = path.split("/", 1)[0]
-    if top == "Mathematics":
-        return "mathematics"
-    if top == "Meta":
-        return "meta"
-    return "physics"
-
-
 def class_id(path: str) -> str:
     return path.replace("/", ".")
 
@@ -868,9 +860,6 @@ def class_id(path: str) -> str:
 def parent_class(path: str) -> str:
     if "/" in path:
         return "phys:" + class_id(path.rsplit("/", 1)[0])
-    kind = root_kind(path)
-    if kind == "physics":
-        return "phys:Physics"
     return "interp:Domain"
 
 
@@ -924,8 +913,8 @@ def emit_phys(rows: dict[str, dict]) -> None:
         '    phys:sourceCommit "89365c87643c000fa95262a07a9cf8498afef719" ;',
         '    rdfs:label "Physics Domain Taxonomy"@en ,',
         '               "Таксономия физического домена"@ru ;',
-        '    rdfs:comment "Physics domain taxonomy aligned with the Physlib directory tree and with academic names of physics sections. Classes are fields of inquiry, subclasses of interp:Domain. BFO is used only as a reading of what a field studies: a domain class is not itself a BFO process, quality, region or material entity. Mathematics and library infrastructure are disjoint from Physics. This module does not contain the Physlib dependency graph."@en ,',
-        '                 "Таксономия физического домена, согласованная с деревом каталогов Physlib и с академическими названиями разделов физики. Классы — области исследования, подклассы interp:Domain. BFO используется только как чтение того, что изучает область: класс домена сам не является процессом, качеством, областью или материальной сущностью BFO. Математика и инфраструктура библиотеки дизъюнктны с физикой. Этот модуль не содержит граф зависимостей Physlib."@ru ;',
+        '    rdfs:comment "Physics domain taxonomy aligned with the Physlib directory tree and with academic names of physics sections. Section classes are fields of inquiry and subclasses of interp:Domain. phys:Physics is the domain individual, not a class and not a node of the declaration graph. BFO is used only as a reading of what a field studies: a domain class is not itself a BFO process, quality, region or material entity. Supporting mathematics and library infrastructure are disjoint classes and are not physics sections. This module does not contain the Physlib dependency graph."@en ,',
+        '                 "Таксономия физического домена, согласованная с деревом каталогов Physlib и с академическими названиями разделов физики. Классы разделов — области исследования и подклассы interp:Domain. phys:Physics — индивид домена, а не класс и не узел графа объявлений. BFO используется только как чтение того, что изучает область: класс домена сам не является процессом, качеством, областью или материальной сущностью BFO. Служебная математика и инфраструктура библиотеки — дизъюнктные классы и не входят в разделы физики. Этот модуль не содержит граф зависимостей Physlib."@ru ;',
         '    rdfs:seeAlso <http://purl.obolibrary.org/obo/bfo.owl> ;',
         '    owl:versionInfo "1.0.1" .',
         "",
@@ -948,13 +937,12 @@ def emit_phys(rows: dict[str, dict]) -> None:
         "phys:sourceCommit rdf:type owl:AnnotationProperty ;",
         '    rdfs:label "Source commit"@en , "Коммит источника"@ru .',
         "",
-        "phys:Physics rdf:type owl:Class ;",
-        "    rdfs:subClassOf interp:Domain ;",
+        "phys:Physics rdf:type owl:NamedIndividual , interp:Domain ;",
         f'    <http://purl.org/dc/elements/1.1/creator> "{CREATOR}" ;',
         f'    <http://purl.org/dc/elements/1.1/date> "{DATE}"^^xsd:dateTime ;',
         '    rdfs:label "Physics"@en , "Физика"@ru ;',
-        '    rdfs:comment "Physics as a field of inquiry. Subclasses follow the Physlib library and carry academic section names. The class is not a BFO material entity or process."@en ,',
-        '                 "Физика как область исследования. Подклассы следуют библиотеке Physlib и носят академические имена разделов. Класс не является материальной сущностью или процессом BFO."@ru ;',
+        '    rdfs:comment "Physics as the domain individual of this module. Section classes subclass interp:Domain and carry academic section names. The individual lives in the ontology module and is not a node of the Physlib declaration graph."@en ,',
+        '                 "Физика как индивид домена этого модуля. Классы разделов являются подклассами interp:Domain и носят академические имена разделов. Индивид лежит в модуле онтологии и не является узлом графа объявлений Physlib."@ru ;',
         '    phys:bfoReading "A field of inquiry about processes, qualities and regions of the physical world. The field itself is information about those entities, not one of them."@en ,',
         '                    "Область исследования о процессах, качествах и областях физического мира. Сама область — сведения об этих сущностях, а не одна из них."@ru ;',
         '    rdfs:seeAlso <http://purl.obolibrary.org/obo/BFO_0000015> .',
@@ -988,8 +976,6 @@ def emit_phys(rows: dict[str, dict]) -> None:
             "",
         ]
     lines += [
-        "phys:Physics owl:disjointWith phys:Mathematics .",
-        "phys:Physics owl:disjointWith phys:Meta .",
         "phys:Mathematics owl:disjointWith phys:Meta .",
         "",
         "phys:Mathematics rdfs:seeAlso math:Math .",
@@ -1020,11 +1006,6 @@ def emit_bridge() -> None:
     destination.mkdir(parents=True, exist_ok=True)
     text = (ROOT / "v_1_0_0" / "bridge" / "scilib_bridge_100.ttl").read_text(encoding="utf-8")
     text = text.replace(
-        "@prefix math: <https://scilib.ai/ontology/interpretation/math#> .",
-        "@prefix phys: <https://scilib.ai/ontology/interpretation/phys#> .\n"
-        "@prefix math: <https://scilib.ai/ontology/interpretation/math#> .",
-    )
-    text = text.replace(
         "owl:versionIRI <https://scilib.ai/ontology/bridge/1.0.0> ;",
         "owl:versionIRI <https://scilib.ai/ontology/bridge/1.0.1> ;",
     )
@@ -1035,10 +1016,6 @@ def emit_bridge() -> None:
         '    <https://scilib.ai/ontology/representation/1.0.0> ,',
     )
     text = text.replace('owl:versionInfo "1.0.0" .', 'owl:versionInfo "1.0.1" .')
-    text = text.replace(
-        "math:Math rdfs:subClassOf interp:Domain .",
-        "math:Math rdfs:subClassOf interp:Domain .\n\nphys:Physics rdfs:subClassOf interp:Domain .",
-    )
     (destination / "scilib_bridge_101.ttl").write_text(text, encoding="utf-8")
     catalog(destination / "catalog-v001.xml", [
         ("https://scilib.ai/ontology/core/1.0.0", "../../v_1_0_0/core/scilib_core_100.ttl"),
@@ -1129,7 +1106,7 @@ def main() -> None:
         "Flattened SciLib 1.0.1. Imports are inlined. The Physlib declaration graph is not part of this file.",
         "Плоская SciLib 1.0.1. Импорты встроены. Граф объявлений Physlib в этот файл не входит.",
     )
-    print(f"physics classes {len(rows)} plus Physics root")
+    print(f"physics classes {len(rows)}; phys:Physics is an individual")
     print(f"merged 1.0.1 classes {n101}")
 
 

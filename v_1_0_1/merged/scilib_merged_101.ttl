@@ -11069,7 +11069,7 @@ phys:LatticeQFT a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Lattice quantum field theory replaces continuous spacetime by a discrete lattice so that a quantum field theory can be defined and computed non-perturbatively. Academic section: Quantum field theory."@en,
         "Решеточная квантовая теория поля заменяет непрерывное пространство-время дискретной решеткой, чтобы квантовую теорию поля можно было задать и считать непертурбативно. Академический раздел: Квантовая теория поля."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a quantum system. It studies quantum processes and specifically dependent continuants such as states and observables."@en,
         "Этот класс — область исследования, а не квантовая система. Он изучает квантовые процессы и специфически зависимые континуанты: состояния и наблюдаемые."@ru ;
     phys:physlibFolderName "LatticeQFT" ;
@@ -11687,6 +11687,18 @@ phys:Particles.SuperSymmetry.SU5.ChargeSpectrum.MinimallyAllowsTerm a owl:Class 
     phys:possibleAlias "MinimallyAllowsTerm" ;
     phys:suggestedParentConceptEn "SU(5) charge spectrum" ;
     phys:suggestedParentConceptRu "Спектр зарядов SU(5)" .
+
+phys:Physics a owl:NamedIndividual,
+        interp:Domain ;
+    rdfs:label "Physics"@en,
+        "Физика"@ru ;
+    dc:creator "ivsinyakov" ;
+    dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
+    rdfs:comment "Physics as the domain individual of this module. Section classes subclass interp:Domain and carry academic section names. The individual lives in the ontology module and is not a node of the Physlib declaration graph."@en,
+        "Физика как индивид домена этого модуля. Классы разделов являются подклассами interp:Domain и носят академические имена разделов. Индивид лежит в модуле онтологии и не является узлом графа объявлений Physlib."@ru ;
+    rdfs:seeAlso <http://purl.obolibrary.org/obo/BFO_0000015> ;
+    phys:bfoReading "A field of inquiry about processes, qualities and regions of the physical world. The field itself is information about those entities, not one of them."@en,
+        "Область исследования о процессах, качествах и областях физического мира. Сама область — сведения об этих сущностях, а не одна из них."@ru .
 
 phys:ProbabilisticTheory.CStarAlgebra a owl:Class ;
     rdfs:label "Observables of a C*-algebra"@en,
@@ -14639,7 +14651,7 @@ phys:Cosmology a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Cosmology studies the large-scale structure and evolution of the universe as a physical system. Academic section: Physics."@en,
         "Космология изучает крупномасштабную структуру и эволюцию Вселенной как физической системы. Академический раздел: Физика."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a BFO process. It studies processes (BFO_0000015) of independent continuants and the qualities (BFO_0000019) those processes carry."@en,
         "Этот класс — область исследования, а не процесс BFO. Он изучает процессы (BFO_0000015) независимых континуантов и качества (BFO_0000019), которые эти процессы несут."@ru ;
     phys:physlibFolderName "Cosmology" ;
@@ -14753,7 +14765,7 @@ phys:Optics a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Optics studies the propagation and polarization of light as a classical wave or electromagnetic field. Academic section: Physics."@en,
         "Оптика изучает распространение и поляризацию света как классической волны или электромагнитного поля. Академический раздел: Физика."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a BFO process. It studies processes (BFO_0000015) of independent continuants and the qualities (BFO_0000019) those processes carry."@en,
         "Этот класс — область исследования, а не процесс BFO. Он изучает процессы (BFO_0000015) независимых континуантов и качества (BFO_0000019), которые эти процессы несут."@ru ;
     phys:physlibFolderName "Optics" ;
@@ -15060,7 +15072,7 @@ phys:StringTheory a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "String theory studies extended one-dimensional objects whose vibrational modes reproduce particles, including their F-theory compactifications. Academic section: Physics."@en,
         "Теория струн изучает протяженные одномерные объекты, колебательные моды которых воспроизводят частицы, включая компактификации F-теории. Академический раздел: Физика."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a quantum system. It studies quantum processes and specifically dependent continuants such as states and observables."@en,
         "Этот класс — область исследования, а не квантовая система. Он изучает квантовые процессы и специфически зависимые континуанты: состояния и наблюдаемые."@ru ;
     phys:physlibFolderName "StringTheory" ;
@@ -15108,7 +15120,7 @@ phys:Units a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Dimensions and units are the symbolic system used to report physical qualities. The qualities themselves are not the unit symbols. Academic section: Metrology."@en,
         "Размерности и единицы — символическая система, которой записывают физические качества. Сами качества не тождественны символам единиц. Академический раздел: Метрология."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry over generically dependent continuants (BFO_0000031): symbolic systems of dimensions and units, not the physical qualities they measure."@en,
         "Этот класс — область исследования родовито зависимых континуантов (BFO_0000031): символических систем размерностей и единиц, а не физических качеств, которые они измеряют."@ru ;
     phys:physlibFolderName "Units" ;
@@ -15779,7 +15791,7 @@ phys:ClassicalFieldTheory a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Classical field theory studies fields as quantities assigned over space and time, and the actions and gauge symmetries that govern them. Academic section: Physics."@en,
         "Классическая теория поля изучает поля как величины, заданные на пространстве и времени, а также действия и калибровочные симметрии, которые ими управляют. Академический раздел: Физика."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a BFO process. It studies processes (BFO_0000015) of independent continuants and the qualities (BFO_0000019) those processes carry."@en,
         "Этот класс — область исследования, а не процесс BFO. Он изучает процессы (BFO_0000015) независимых континуантов и качества (BFO_0000019), которые эти процессы несут."@ru ;
     phys:physlibFolderName "ClassicalFieldTheory" ;
@@ -15877,7 +15889,7 @@ phys:StatisticalMechanics a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Statistical mechanics derives thermodynamic qualities from the distribution of microscopic states, beginning with the Boltzmann constant. Academic section: Physics."@en,
         "Статистическая механика выводит термодинамические качества из распределения микросостояний; раздел начинается с постоянной Больцмана. Академический раздел: Физика."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a BFO process. It studies processes (BFO_0000015) of independent continuants and the qualities (BFO_0000019) those processes carry."@en,
         "Этот класс — область исследования, а не процесс BFO. Он изучает процессы (BFO_0000015) независимых континуантов и качества (BFO_0000019), которые эти процессы несут."@ru ;
     phys:physlibFolderName "StatisticalMechanics" ;
@@ -15895,7 +15907,7 @@ phys:Thermodynamics a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Thermodynamics studies heat, work and the equilibrium qualities of macroscopic systems, such as temperature and entropy. Academic section: Physics."@en,
         "Термодинамика изучает тепло, работу и равновесные качества макроскопических систем, такие как температура и энтропия. Академический раздел: Физика."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a BFO process. It studies processes (BFO_0000015) of independent continuants and the qualities (BFO_0000019) those processes carry."@en,
         "Этот класс — область исследования, а не процесс BFO. Он изучает процессы (BFO_0000015) независимых континуантов и качества (BFO_0000019), которые эти процессы несут."@ru ;
     phys:physlibFolderName "Thermodynamics" ;
@@ -16237,7 +16249,7 @@ phys:QFT a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Quantum field theory studies quantum systems whose degrees of freedom are fields, including their perturbative algebra and gauge anomalies. Academic section: Physics."@en,
         "Квантовая теория поля изучает квантовые системы, степени свободы которых являются полями, включая пертурбативную алгебру и калибровочные аномалии. Академический раздел: Физика."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a quantum system. It studies quantum processes and specifically dependent continuants such as states and observables."@en,
         "Этот класс — область исследования, а не квантовая система. Он изучает квантовые процессы и специфически зависимые континуанты: состояния и наблюдаемые."@ru ;
     phys:physlibFolderName "QFT" ;
@@ -16482,7 +16494,7 @@ phys:FluidDynamics a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Fluid dynamics studies the motion of continuous media: velocity fields, flows and the balance laws that govern them. Academic section: Continuum mechanics."@en,
         "Гидродинамика изучает движение сплошных сред: поля скорости, течения и законы сохранения, которые ими управляют. Академический раздел: Механика сплошных сред."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a BFO process. It studies processes (BFO_0000015) of independent continuants and the qualities (BFO_0000019) those processes carry."@en,
         "Этот класс — область исследования, а не процесс BFO. Он изучает процессы (BFO_0000015) независимых континуантов и качества (BFO_0000019), которые эти процессы несут."@ru ;
     phys:physlibFolderName "FluidDynamics" ;
@@ -16724,7 +16736,7 @@ phys:Particles a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Particle physics studies elementary particles, their charges, and the gauge theories that classify them. Academic section: Physics."@en,
         "Физика элементарных частиц изучает элементарные частицы, их заряды и калибровочные теории, которые их классифицируют. Академический раздел: Физика."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a quantum system. It studies quantum processes and specifically dependent continuants such as states and observables."@en,
         "Этот класс — область исследования, а не квантовая система. Он изучает квантовые процессы и специфически зависимые континуанты: состояния и наблюдаемые."@ru ;
     phys:physlibFolderName "Particles" ;
@@ -16907,6 +16919,22 @@ phys:Mathematics.ForMathlib a owl:Class ;
     phys:suggestedParentConceptEn "Mathematics (Physlib support library)" ;
     phys:suggestedParentConceptRu "Математика (служебная библиотека Physlib)" .
 
+phys:Meta a owl:Class ;
+    rdfs:label "Library infrastructure"@en,
+        "Инфраструктура библиотеки"@ru ;
+    dc:creator "ivsinyakov" ;
+    dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
+    rdfs:comment "Editorial and tooling code for Physlib: file inventories, informal notes, linter exemptions, remarks and TODO markers. Not a physics domain. Academic section: Library infrastructure."@en,
+        "Служебный код Physlib: перечень файлов, неформальные заметки, исключения линтера, замечания и маркеры TODO. Это не физический домен. Академический раздел: Инфраструктура библиотеки."@ru ;
+    rdfs:subClassOf interp:Domain ;
+    phys:bfoReading "Library infrastructure: notes, linters and editorial markers. This is not a scientific domain and is not a subclass of Physics."@en,
+        "Инфраструктура библиотеки: заметки, линтеры и редакционные пометки. Это не научный домен и не подкласс физики."@ru ;
+    phys:physlibFolderName "Meta" ;
+    phys:physlibPath "Meta" ;
+    phys:possibleAlias "Meta" ;
+    phys:suggestedParentConceptEn "Library infrastructure" ;
+    phys:suggestedParentConceptRu "Инфраструктура библиотеки" .
+
 phys:SpaceAndTime a owl:Class ;
     rdfs:label "Space and time"@en,
         "Пространство и время"@ru ;
@@ -16914,7 +16942,7 @@ phys:SpaceAndTime a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Space and time are the arenas of physical processes: reference frames, Euclidean space, time, and Galilean symmetry. Academic section: Foundations of spacetime physics."@en,
         "Пространство и время — арены физических процессов: системы отсчета, евклидово пространство, время и галилеева симметрия. Академический раздел: Основания физики пространства и времени."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a region. It studies spatial regions (BFO_0000006), temporal regions (BFO_0000008) and the structure that relates them."@en,
         "Этот класс — область исследования, а не пространственная область. Он изучает пространственные области (BFO_0000006), временные области (BFO_0000008) и структуру, которая их связывает."@ru ;
     phys:physlibFolderName "SpaceAndTime" ;
@@ -17032,22 +17060,6 @@ math:SetTheory a owl:Class ;
         "Zermelo–Fraenkel set theory" ;
     math:suggestedParentConceptEn "Mathematical Logic and Foundations" ;
     math:suggestedParentConceptRu "Математическая логика и основания математики" .
-
-phys:Meta a owl:Class ;
-    rdfs:label "Library infrastructure"@en,
-        "Инфраструктура библиотеки"@ru ;
-    dc:creator "ivsinyakov" ;
-    dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
-    rdfs:comment "Editorial and tooling code for Physlib: file inventories, informal notes, linter exemptions, remarks and TODO markers. Not a physics domain. Academic section: Library infrastructure."@en,
-        "Служебный код Physlib: перечень файлов, неформальные заметки, исключения линтера, замечания и маркеры TODO. Это не физический домен. Академический раздел: Инфраструктура библиотеки."@ru ;
-    rdfs:subClassOf interp:Domain ;
-    phys:bfoReading "Library infrastructure: notes, linters and editorial markers. This is not a scientific domain and is not a subclass of Physics."@en,
-        "Инфраструктура библиотеки: заметки, линтеры и редакционные пометки. Это не научный домен и не подкласс физики."@ru ;
-    phys:physlibFolderName "Meta" ;
-    phys:physlibPath "Meta" ;
-    phys:possibleAlias "Meta" ;
-    phys:suggestedParentConceptEn "Library infrastructure" ;
-    phys:suggestedParentConceptRu "Инфраструктура библиотеки" .
 
 phys:QFT.PerturbationTheory a owl:Class ;
     rdfs:label "Perturbative quantum field theory"@en,
@@ -17167,7 +17179,7 @@ phys:CondensedMatter a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Condensed matter physics studies the collective qualities and processes of many-particle matter: crystals, bands, response and topology. Academic section: Physics."@en,
         "Физика конденсированного состояния изучает коллективные качества и процессы многочастичного вещества: кристаллы, зоны, отклик и топологию. Академический раздел: Физика."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a material entity. It studies material entities (BFO_0000040) together with their qualities and processes."@en,
         "Этот класс — область исследования, а не материальная сущность. Он изучает материальные сущности (BFO_0000040) вместе с их качествами и процессами."@ru ;
     phys:physlibFolderName "CondensedMatter" ;
@@ -17185,7 +17197,7 @@ phys:ProbabilisticTheory a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Generalized probabilistic theories describe physical systems by states, effects and channels, without assuming Hilbert space from the start. Academic section: Foundations of quantum theory."@en,
         "Обобщенные вероятностные теории описывают физические системы состояниями, эффектами и каналами, не предполагая гильбертово пространство с самого начала. Академический раздел: Основания квантовой теории."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a quantum system. It studies quantum processes and specifically dependent continuants such as states and observables."@en,
         "Этот класс — область исследования, а не квантовая система. Он изучает квантовые процессы и специфически зависимые континуанты: состояния и наблюдаемые."@ru ;
     phys:physlibFolderName "ProbabilisticTheory" ;
@@ -17277,7 +17289,7 @@ phys:Electromagnetism a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Electromagnetism studies electric and magnetic fields, their sources, and the forces they exert on charges and currents. Academic section: Physics."@en,
         "Электродинамика изучает электрические и магнитные поля, их источники и силы, с которыми они действуют на заряды и токи. Академический раздел: Физика."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a BFO process. It studies processes (BFO_0000015) of independent continuants and the qualities (BFO_0000019) those processes carry."@en,
         "Этот класс — область исследования, а не процесс BFO. Он изучает процессы (BFO_0000015) независимых континуантов и качества (BFO_0000019), которые эти процессы несут."@ru ;
     phys:physlibFolderName "Electromagnetism" ;
@@ -17295,7 +17307,7 @@ phys:Relativity a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Relativity studies the Lorentzian structure of spacetime, its symmetry group, and the spinors and tensors built on it. Academic section: Physics."@en,
         "Теория относительности изучает лоренцеву структуру пространства-времени, ее группу симметрии и построенные на ней спиноры и тензоры. Академический раздел: Физика."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a region. It studies spatial regions (BFO_0000006), temporal regions (BFO_0000008) and the structure that relates them."@en,
         "Этот класс — область исследования, а не пространственная область. Он изучает пространственные области (BFO_0000006), временные области (BFO_0000008) и структуру, которая их связывает."@ru ;
     phys:physlibFolderName "Relativity" ;
@@ -17353,6 +17365,26 @@ math:MeasureTheory a owl:Class ;
     math:suggestedParentConceptEn "Analysis" ;
     math:suggestedParentConceptRu "Математический анализ" .
 
+phys:Mathematics a owl:Class ;
+    rdfs:label "Mathematics (Physlib support library)"@en,
+        "Математика (служебная библиотека Physlib)"@ru ;
+    dc:creator "ivsinyakov" ;
+    dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
+    rdfs:comment "This is the formal mathematics that Physlib develops for its own proofs. It is a mathematical domain, not a branch of physics. Academic section: Mathematics."@en,
+        "Это формальная математика, которую Physlib развивает для собственных доказательств. Это математический домен, а не раздел физики. Академический раздел: Математика."@ru ;
+    rdfs:seeAlso math:Math ;
+    rdfs:subClassOf interp:Domain ;
+    owl:disjointWith phys:Meta ;
+    phys:bfoReading "Supporting formal mathematics shipped inside Physlib. The class is not a physical domain and is not a subclass of Physics. It describes generically dependent continuants (formal structures), not material entities or processes."@en,
+        "Вспомогательная формальная математика в составе Physlib. Класс не является физическим доменом и не является подклассом физики. Он описывает родовито зависимые континуанты (формальные структуры), а не материальные сущности или процессы."@ru ;
+    phys:physlibFolderName "Mathematics" ;
+    phys:physlibPath "Mathematics" ;
+    phys:possibleAlias "Mathematics",
+        "Physlib mathematics",
+        "служебная математика Physlib" ;
+    phys:suggestedParentConceptEn "Mathematics" ;
+    phys:suggestedParentConceptRu "Математика" .
+
 phys:QuantumMechanics a owl:Class ;
     rdfs:label "Quantum mechanics"@en,
         "Квантовая механика"@ru ;
@@ -17360,7 +17392,7 @@ phys:QuantumMechanics a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Quantum mechanics studies physical systems whose states are vectors or density operators and whose predictions are expectation values. Academic section: Physics."@en,
         "Квантовая механика изучает физические системы, состояния которых суть векторы или операторы плотности, а предсказания — средние значения. Академический раздел: Физика."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a quantum system. It studies quantum processes and specifically dependent continuants such as states and observables."@en,
         "Этот класс — область исследования, а не квантовая система. Он изучает квантовые процессы и специфически зависимые континуанты: состояния и наблюдаемые."@ru ;
     phys:physlibFolderName "QuantumMechanics" ;
@@ -17426,26 +17458,6 @@ math:Combinatorics a owl:Class ;
         "Graph theory (as a subfield)" ;
     math:suggestedParentConceptEn "Discrete Mathematics" ;
     math:suggestedParentConceptRu "Дискретная математика" .
-
-phys:Mathematics a owl:Class ;
-    rdfs:label "Mathematics (Physlib support library)"@en,
-        "Математика (служебная библиотека Physlib)"@ru ;
-    dc:creator "ivsinyakov" ;
-    dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
-    rdfs:comment "This is the formal mathematics that Physlib develops for its own proofs. It is a mathematical domain, not a branch of physics. Academic section: Mathematics."@en,
-        "Это формальная математика, которую Physlib развивает для собственных доказательств. Это математический домен, а не раздел физики. Академический раздел: Математика."@ru ;
-    rdfs:seeAlso math:Math ;
-    rdfs:subClassOf interp:Domain ;
-    owl:disjointWith phys:Meta ;
-    phys:bfoReading "Supporting formal mathematics shipped inside Physlib. The class is not a physical domain and is not a subclass of Physics. It describes generically dependent continuants (formal structures), not material entities or processes."@en,
-        "Вспомогательная формальная математика в составе Physlib. Класс не является физическим доменом и не является подклассом физики. Он описывает родовито зависимые континуанты (формальные структуры), а не материальные сущности или процессы."@ru ;
-    phys:physlibFolderName "Mathematics" ;
-    phys:physlibPath "Mathematics" ;
-    phys:possibleAlias "Mathematics",
-        "Physlib mathematics",
-        "служебная математика Physlib" ;
-    phys:suggestedParentConceptEn "Mathematics" ;
-    phys:suggestedParentConceptRu "Математика" .
 
 resr:Model a owl:Class ;
     rdfs:label "Model"@en,
@@ -17527,17 +17539,6 @@ math:Topology.Algebra a owl:Class ;
     math:suggestedParentConceptEn "Topology" ;
     math:suggestedParentConceptRu "Топология" .
 
-interp:Domain a owl:Class ;
-    rdfs:label "Domain"@en,
-        "Домен"@ru ;
-    dc:creator "andreykhalov" ;
-    dc:date "2025-12-18T02:54:53+00:00"^^xsd:dateTime ;
-    rdfs:comment "Domain of knowledge or area of study"@en,
-        "Interpretation constraint: in any valid SciLib interpretation, the class Domain must have at most one instance. This constraint is semantic and applies at the interpretation level; it is not enforced by OWL/DL axioms."@en,
-        "Домен знаний или область изучения"@ru,
-        "Ограничение интерпретации: в любой допустимой интерпретации SciLib класс Domain может иметь не более одного экземпляра. Ограничение является семантическим и не выражается аксиомами OWL/DL."@ru ;
-    rdfs:subClassOf core:Interpretation .
-
 phys:ClassicalMechanics a owl:Class ;
     rdfs:label "Classical mechanics"@en,
         "Классическая механика"@ru ;
@@ -17545,7 +17546,7 @@ phys:ClassicalMechanics a owl:Class ;
     dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
     rdfs:comment "Classical mechanics studies the motion of material bodies under forces, from Newtonian systems to Lagrangian and Hamiltonian formulations. Academic section: Physics."@en,
         "Классическая механика изучает движение материальных тел под действием сил: от ньютоновых систем до лагранжева и гамильтонова формализма. Академический раздел: Физика."@ru ;
-    rdfs:subClassOf phys:Physics ;
+    rdfs:subClassOf interp:Domain ;
     phys:bfoReading "This class is a field of inquiry, not a BFO process. It studies processes (BFO_0000015) of independent continuants and the qualities (BFO_0000019) those processes carry."@en,
         "Этот класс — область исследования, а не процесс BFO. Он изучает процессы (BFO_0000015) независимых континуантов и качества (BFO_0000019), которые эти процессы несут."@ru ;
     phys:physlibFolderName "ClassicalMechanics" ;
@@ -17623,20 +17624,6 @@ math:NumberTheory a owl:Class ;
         "Теория чисел" ;
     math:suggestedParentConceptEn "Mathematics" ;
     math:suggestedParentConceptRu "Математика" .
-
-phys:Physics a owl:Class ;
-    rdfs:label "Physics"@en,
-        "Физика"@ru ;
-    dc:creator "ivsinyakov" ;
-    dc:date "2026-11-28T12:00:00+00:00"^^xsd:dateTime ;
-    rdfs:comment "Physics as a field of inquiry. Subclasses follow the Physlib library and carry academic section names. The class is not a BFO material entity or process."@en,
-        "Физика как область исследования. Подклассы следуют библиотеке Physlib и носят академические имена разделов. Класс не является материальной сущностью или процессом BFO."@ru ;
-    rdfs:seeAlso <http://purl.obolibrary.org/obo/BFO_0000015> ;
-    rdfs:subClassOf interp:Domain ;
-    owl:disjointWith phys:Mathematics,
-        phys:Meta ;
-    phys:bfoReading "A field of inquiry about processes, qualities and regions of the physical world. The field itself is information about those entities, not one of them."@en,
-        "Область исследования о процессах, качествах и областях физического мира. Сама область — сведения об этих сущностях, а не одна из них."@ru .
 
 math:Order a owl:Class ;
     rdfs:label "Order Theory"@en,
@@ -17729,6 +17716,17 @@ math:LinearAlgebra a owl:Class ;
         "Многолинейная алгебра" ;
     math:suggestedParentConceptEn "Algebra" ;
     math:suggestedParentConceptRu "Алгебра" .
+
+interp:Domain a owl:Class ;
+    rdfs:label "Domain"@en,
+        "Домен"@ru ;
+    dc:creator "andreykhalov" ;
+    dc:date "2025-12-18T02:54:53+00:00"^^xsd:dateTime ;
+    rdfs:comment "Domain of knowledge or area of study"@en,
+        "Interpretation constraint: in any valid SciLib interpretation, the class Domain must have at most one instance. This constraint is semantic and applies at the interpretation level; it is not enforced by OWL/DL axioms."@en,
+        "Домен знаний или область изучения"@ru,
+        "Ограничение интерпретации: в любой допустимой интерпретации SciLib класс Domain может иметь не более одного экземпляра. Ограничение является семантическим и не выражается аксиомами OWL/DL."@ru ;
+    rdfs:subClassOf core:Interpretation .
 
 math:Algebra a owl:Class ;
     rdfs:label "Abstract Algebra"@en,

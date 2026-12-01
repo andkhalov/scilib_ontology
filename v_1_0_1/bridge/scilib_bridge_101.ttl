@@ -4,7 +4,6 @@
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix core: <https://scilib.ai/ontology/core#> .
-@prefix phys: <https://scilib.ai/ontology/interpretation/phys#> .
 @prefix math: <https://scilib.ai/ontology/interpretation/math#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix repr: <https://scilib.ai/ontology/representation#> .
@@ -62,8 +61,6 @@ interp:Entity rdfs:subClassOf core:Interpretation .
 interp:TruthAssessment rdfs:subClassOf core:Interpretation .
 
 math:Math rdfs:subClassOf interp:Domain .
-
-phys:Physics rdfs:subClassOf interp:Domain .
 
 repr:Modality rdfs:subClassOf core:Representation .
 

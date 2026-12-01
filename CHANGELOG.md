@@ -6,9 +6,9 @@ Adds the physics domain module without changing the namespace `https://scilib.ai
 
 ## What changed
 
-- New module `v_1_0_1/interpretation/phys/scilib_phys_101.ttl`: 229 Physlib directories plus `phys:Physics`.
-- Labels and comments are in English and Russian and use academic section names. Directory nesting stays in `rdfs:subClassOf`.
-- Supporting mathematics (`phys:Mathematics`) and library tooling (`phys:Meta`) are not subclasses of physics. The three roots are pairwise disjoint.
+- New module `v_1_0_1/interpretation/phys/scilib_phys_101.ttl`: 229 Physlib directory classes. `phys:Physics` is an individual of `interp:Domain`, not a class and not a node of the declaration graph.
+- Labels and comments are in English and Russian and use academic section names. Directory nesting stays in `rdfs:subClassOf`. Top-level sections subclass `interp:Domain`.
+- Supporting mathematics (`phys:Mathematics`) and library tooling (`phys:Meta`) are classes outside the physics sections and are disjoint from each other.
 - `phys:bfoReading` records a BFO reading of what each field studies. It does not import BFO and does not assert that a domain is a process, quality or material entity.
 - Bridge 1.0.1 imports the physics module. Full 1.0.1 imports that bridge. `v_1_0_1/merged/scilib_merged_101.ttl` is the flattened file.
 - The Physlib dependency graph is not loaded into the TBox.

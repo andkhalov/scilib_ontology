@@ -30,7 +30,7 @@ SciLib 1.0.1
   |--- imports ---> Core
   |--- imports ---> Interpretation
   |                   |--- Math (670 domain subclasses)
-  |                   |--- Phys (229 Physlib directories + Physics)
+  |                   |--- Phys (229 directory classes + Physics individual)
   |--- imports ---> Representation
   |--- imports ---> Resource
 ```
@@ -71,11 +71,11 @@ SciLib 1.0.1
 - Semantic properties between domain instances: `isSpecializationOf`, `isGeneralizationOf`
 
 ### Physics Domain (`v_1_0_1/interpretation/phys/scilib_phys_101.ttl`)
-- **230 classes** | 229 Physlib directories plus the root class `phys:Physics`
+- **229 classes** and one individual, `phys:Physics`, typed as `interp:Domain`
 - Domain taxonomy for physics, taken from the Physlib directory tree at commit `89365c87` and named with the academic section, in English and Russian
-- Top class: `phys:Physics` (subclass of `interp:Domain`)
-- `rdfs:subClassOf` follows the directory parent. `suggestedParentConceptEn` / `suggestedParentConceptRu` record the academic parent when it differs (fluid dynamics under continuum mechanics, lattice QFT under quantum field theory, units under metrology)
-- `Mathematics` and `Meta` are fields of the library but are **not** subclasses of `phys:Physics`. HermiT checks that the three roots are pairwise disjoint
+- `phys:Physics` is the domain individual. It is not a class and it is not a node of the Physlib declaration graph
+- `rdfs:subClassOf` follows the directory parent. Top-level sections subclass `interp:Domain`. `suggestedParentConceptEn` / `suggestedParentConceptRu` record the academic parent when it differs (fluid dynamics under continuum mechanics, lattice QFT under quantum field theory, units under metrology)
+- `Mathematics` and `Meta` are classes outside the physics sections and are disjoint from each other
 - `phys:bfoReading` says what the field studies in BFO (process, quality, region, material entity, generically dependent continuant). It is an annotation, not a subclass axiom: a domain is not itself a BFO process or object
 - The Physlib dependency graph is not in this module. Declarations and `usesInType` / `usesInValue` edges stay a separate graph
 
@@ -146,7 +146,7 @@ LIMIT 100
 | Math domain subclasses | 670 |
 | DL expressivity | ALCHIQ(D) |
 
-Release 1.0.1 adds 230 physics-domain classes (229 Physlib directories and `phys:Physics`). HermiT classifies the flattened 1.0.1 ontology as consistent, with no unsatisfiable class. The counts above are the 1.0.0 baseline.
+Release 1.0.1 adds 229 physics section classes and the domain individual `phys:Physics`. HermiT classifies the flattened 1.0.1 ontology as consistent, with no unsatisfiable class. The counts above are the 1.0.0 baseline.
 
 ## Materialized Knowledge Graph
 
